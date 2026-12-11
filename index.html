@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="dj-derleme" content="2026-12-12 00:41:06">
+<title>8. Öğrenme Birimi: Boya İşlemleri · Dijital İçerikler</title>
+<style>
+/* Ortak biçimler: üç öğrenme biriminin dijital içerikleri. Telefon önce; web yazı tipi yok. */
+:root {
+  --koyu: #1F3B57; --vurgu: #1F78B4; --acik: #EAF2F8; --cizgi: #C9D6E2; --zemin: #F7F9FB;
+  --metin: #1B2631; --soluk: #566573; --dogru: #1E7B3A; --dogru-z: #E8F5EC; --yanlis: #A93226; --yanlis-z: #FBECEA;
+  --uyari: #8A5A00; --uyari-z: #FFF6E0; --odak: #F4B400;
+  --yaricap: 10px;
+  font-size: 17px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--zemin); color: var(--metin);
+  font-family: "Segoe UI", Calibri, Roboto, "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+.dj-gizli { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.dj-atla { position: absolute; left: -999px; top: 0; background: var(--koyu); color: #fff; padding: .5rem .8rem; z-index: 10; }
+.dj-atla:focus { left: .5rem; top: .5rem; }
+.dj-noscript { padding: 1rem; }
+:focus-visible { outline: 3px solid var(--odak); outline-offset: 2px; }
+button, select, input { font: inherit; }
+
+/* Üst bant */
+.dj-ust { background: var(--koyu); color: #fff; padding: .7rem 1rem .9rem; }
+.dj-ust .dj-kitap { font-size: .78rem; opacity: .85; margin: 0; }
+.dj-ust h1 { font-size: 1.2rem; margin: .15rem 0 0; line-height: 1.3; }
+.dj-ust .dj-birim { font-size: .85rem; margin: .1rem 0 0; opacity: .95; }
+main { max-width: 980px; margin: 0 auto; padding: .8rem .8rem 2.5rem; }
+h2 { color: var(--koyu); font-size: 1.15rem; margin: .6rem 0 .5rem; line-height: 1.3; }
+h3 { color: var(--koyu); font-size: 1rem; margin: 1rem 0 .4rem; }
+p { margin: .4rem 0; }
+
+/* Ana sayfa kartları */
+.dj-kartlar { list-style: none; padding: 0; margin: .6rem 0; display: grid; gap: .7rem; }
+@media (min-width: 720px) { .dj-kartlar { grid-template-columns: 1fr 1fr; } }
+.dj-kart { background: #fff; border: 1px solid var(--cizgi); border-left: 5px solid var(--vurgu); border-radius: var(--yaricap); padding: .8rem .9rem; }
+.dj-kart h2 { margin: 0 0 .3rem; font-size: 1.05rem; }
+.dj-kart p { margin: 0 0 .6rem; color: var(--soluk); font-size: .92rem; }
+.dj-tur { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .02em; color: var(--vurgu); background: var(--acik); border-radius: 99px; padding: .05rem .55rem; margin-bottom: .3rem; }
+.dj-not { background: #fff; border: 1px solid var(--cizgi); border-radius: var(--yaricap); padding: .6rem .8rem; font-size: .88rem; color: var(--soluk); }
+
+/* Düğmeler */
+.dj-dugme { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; padding: .45rem .95rem;
+  border-radius: 8px; border: 2px solid var(--vurgu); background: var(--vurgu); color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; }
+.dj-dugme:hover { background: #17629A; border-color: #17629A; }
+.dj-dugme.ikincil { background: #fff; color: var(--vurgu); }
+.dj-dugme.ikincil:hover { background: var(--acik); }
+.dj-dugme:disabled { opacity: .45; cursor: not-allowed; }
+.dj-dugme.kucuk { min-height: 40px; padding: .3rem .6rem; font-size: .9rem; }
+.dj-geri { margin: .2rem 0 .4rem; }
+.dj-satir { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+/* Bölüm kutusu */
+.dj-oge { background: #fff; border: 1px solid var(--cizgi); border-radius: var(--yaricap); padding: .8rem; }
+.dj-oge > h2 { margin-top: .1rem; }
+.dj-aciklama { color: var(--soluk); font-size: .92rem; }
+details.dj-ayrinti { margin-top: .8rem; border: 1px solid var(--cizgi); border-radius: 8px; background: var(--zemin); }
+details.dj-ayrinti > summary { cursor: pointer; padding: .55rem .8rem; font-weight: 600; color: var(--koyu); min-height: 44px; display: flex; align-items: center; }
+details.dj-ayrinti > div { padding: 0 .8rem .7rem; font-size: .93rem; }
+.dj-dokum dt { font-weight: 700; color: var(--koyu); margin-top: .7rem; }
+.dj-dokum dd { margin: .15rem 0 0; }
+.dj-dokum .dj-gor { color: var(--soluk); font-style: italic; }
+
+/* Tablo */
+.dj-tablo { border-collapse: collapse; width: 100%; font-size: .88rem; margin: .5rem 0; background: #fff; }
+.dj-tablo th, .dj-tablo td { border: 1px solid var(--cizgi); padding: .3rem .45rem; text-align: left; vertical-align: top; }
+.dj-tablo th { background: var(--acik); color: var(--koyu); }
+.dj-kaydir { overflow-x: auto; }
+
+/* Oynatıcı */
+.dj-sahne { position: relative; background: #fff; border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
+.dj-sahne svg { display: block; width: 100%; height: auto; max-height: 56vh; }
+.dj-yazi { min-height: 1.6rem; margin: .45rem 0 0; padding: .4rem .7rem; background: var(--acik); border-radius: 6px; color: var(--koyu); font-weight: 600; font-size: 1.12rem; line-height: 1.6; }
+.dj-yazi:empty { display: none; }
+.dj-yazi .dj-satir-yazi { display: block; }
+.dj-altyazi { margin: .45rem 0 0; min-height: 3.2em; padding: .5rem .7rem; background: #111; color: #fff; border-radius: 6px; font-size: 1rem; line-height: 1.45; }
+.dj-altyazi[hidden] { display: none; }
+.dj-ilerleme { height: 6px; background: var(--cizgi); border-radius: 3px; margin: .5rem 0 .3rem; overflow: hidden; }
+.dj-ilerleme > span { display: block; height: 100%; width: 0; background: var(--vurgu); }
+.dj-denetim { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin-top: .3rem; }
+.dj-adim { font-weight: 700; color: var(--koyu); margin-right: auto; }
+.dj-secenekler { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-top: .4rem; font-size: .92rem; }
+.dj-secenekler label { display: inline-flex; align-items: center; gap: .35rem; min-height: 40px; cursor: pointer; }
+.dj-secenekler input { width: 1.15rem; height: 1.15rem; }
+.dj-secenekler .dj-hiz { cursor: default; }
+.dj-secenekler select { font: inherit; min-height: 36px; padding: .15rem .3rem; border: 1px solid #8395A7; border-radius: 6px; background: #fff; }
+.dj-sahne.durdu * { animation-play-state: paused !important; }
+.dj-sahne.durgun * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .dj-sahne * { animation: none !important; transition: none !important; } }
+
+/* Test */
+.dj-soru-ust { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; flex-wrap: wrap; }
+.dj-soru-no { font-weight: 700; color: var(--koyu); }
+.dj-soru-kok { font-size: 1rem; }
+.dj-sec-liste { list-style: none; padding: 0; margin: .6rem 0; display: grid; gap: .5rem; }
+.dj-sec { width: 100%; text-align: left; display: flex; gap: .6rem; align-items: flex-start; padding: .6rem .7rem; min-height: 48px;
+  border: 2px solid var(--cizgi); border-radius: 8px; background: #fff; color: var(--metin); cursor: pointer; line-height: 1.4; }
+.dj-sec:hover:not(:disabled) { border-color: var(--vurgu); background: var(--acik); }
+.dj-sec .dj-harf { flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--acik); color: var(--koyu); font-weight: 700; display: grid; place-items: center; }
+.dj-sec:disabled { cursor: default; color: var(--metin); opacity: 1; }
+.dj-sec.secildi { border-color: var(--koyu); }
+.dj-sec.dogru { border-color: var(--dogru); background: var(--dogru-z); }
+.dj-sec.yanlis { border-color: var(--yanlis); background: var(--yanlis-z); }
+.dj-sec .dj-isaret { margin-left: auto; font-weight: 700; white-space: nowrap; }
+.dj-sec.dogru .dj-isaret { color: var(--dogru); }
+.dj-sec.yanlis .dj-isaret { color: var(--yanlis); }
+.dj-gb { border-radius: 8px; padding: .6rem .8rem; margin: .5rem 0; border-left: 5px solid; }
+.dj-gb.dogru { background: var(--dogru-z); border-color: var(--dogru); }
+.dj-gb.yanlis { background: var(--yanlis-z); border-color: var(--yanlis); }
+.dj-gb h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.dj-gb.dogru h3 { color: var(--dogru); }
+.dj-gb.yanlis h3 { color: var(--yanlis); }
+.dj-sonuc-puan { font-size: 2rem; font-weight: 700; color: var(--koyu); margin: .2rem 0; }
+.dj-bolum { color: var(--soluk); }
+
+/* Sıralama */
+.dj-sira { list-style: none; padding: 0; margin: .6rem 0; }
+.dj-sira > li { position: relative; }
+.dj-sira > li + li::before { content: "↓"; display: block; text-align: center; color: var(--soluk); font-size: 1.1rem; line-height: 1.2; }
+.dj-kartsira { display: grid; grid-template-columns: auto 1fr; gap: .2rem .6rem; align-items: start; background: #fff; border: 2px solid var(--cizgi); border-radius: 8px; padding: .5rem .6rem; }
+.dj-kartsira.secili { border-color: var(--vurgu); box-shadow: 0 0 0 3px rgba(31,120,180,.18); }
+.dj-kartsira.surukleniyor { opacity: .6; }
+.dj-kartsira.dogru { border-color: var(--dogru); background: var(--dogru-z); }
+.dj-kartsira.yanlis { border-color: var(--yanlis); background: var(--yanlis-z); }
+.dj-kutuno { grid-row: span 2; width: 2rem; height: 2rem; border-radius: 6px; background: var(--koyu); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.dj-kartad { font-weight: 700; color: var(--koyu); display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
+.dj-tutamak { touch-action: none; cursor: grab; color: var(--soluk); font-size: 1.2rem; line-height: 1; padding: .2rem .3rem; border-radius: 4px; user-select: none; }
+.dj-kartmetin { font-size: .9rem; color: var(--metin); grid-column: 2; }
+.dj-kartdurum { font-size: .85rem; font-weight: 700; grid-column: 2; }
+.dj-kartsira.dogru .dj-kartdurum { color: var(--dogru); }
+.dj-kartsira.yanlis .dj-kartdurum { color: var(--yanlis); }
+.dj-kartdenetim { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; margin-top: .2rem; }
+.dj-kartdenetim select { min-height: 40px; border-radius: 6px; border: 1px solid var(--cizgi); padding: 0 .4rem; background: #fff; }
+.dj-bitis { margin-top: .2rem; text-align: center; font-weight: 700; color: var(--dogru); border: 2px dashed var(--dogru); border-radius: 30px; padding: .45rem; background: #fff; }
+.dj-mesaj { border-radius: 8px; padding: .6rem .8rem; margin: .5rem 0; border-left: 5px solid var(--uyari); background: var(--uyari-z); }
+.dj-mesaj.basari { border-color: var(--dogru); background: var(--dogru-z); }
+.dj-mesaj p { margin: .25rem 0; }
+
+/* Simülatör */
+.dj-form { display: grid; gap: .7rem; margin: .5rem 0; }
+@media (min-width: 720px) { .dj-form.iki { grid-template-columns: 1fr 1fr; } }
+.dj-alan label, .dj-alan legend { font-weight: 600; color: var(--koyu); display: block; margin-bottom: .2rem; }
+.dj-alan select { width: 100%; min-height: 44px; border-radius: 8px; border: 1px solid var(--cizgi); padding: 0 .5rem; background: #fff; }
+.dj-alan input[type=range] { width: 100%; min-height: 36px; }
+.dj-alan fieldset, fieldset.dj-alan { border: 1px solid var(--cizgi); border-radius: 8px; padding: .4rem .7rem .6rem; margin: 0; }
+.dj-radyo { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
+.dj-radyo label { font-weight: 400; color: var(--metin); display: inline-flex; gap: .35rem; align-items: center; min-height: 40px; cursor: pointer; }
+.dj-deger { font-weight: 700; color: var(--vurgu); }
+.dj-sonuc { border: 2px solid var(--koyu); border-radius: var(--yaricap); padding: .7rem .8rem; background: #fff; margin-top: .6rem; }
+.dj-sonuc h3 { margin-top: 0; }
+.dj-etiket { display: inline-block; font-size: .78rem; font-weight: 700; border-radius: 4px; padding: .05rem .4rem; }
+.dj-etiket.anot { background: var(--yanlis); color: #fff; }
+.dj-etiket.katot { background: var(--vurgu); color: #fff; }
+.dj-model { display: inline-block; font-size: .78rem; font-weight: 700; color: var(--uyari); background: var(--uyari-z); border: 1px solid #E5C07B; border-radius: 4px; padding: .05rem .45rem; }
+@media (max-width: 480px) {
+  main { padding: .5rem .3rem 2rem; }
+  .dj-oge { padding: .6rem .45rem; }
+  .dj-tablo { font-size: .8rem; }
+  .dj-tablo th, .dj-tablo td { padding: .25rem .3rem; hyphens: auto; }
+}
+
+/* k8.css */
+/* 8. öğrenme birimi: canlandırma, sanal boya kabini, serigrafi sıralaması.
+   Kural: Her öğenin hareketsiz (temel) konumu, adımın son görüntüsüdür. Hareket yalnızca ekleme yapar;
+   durdurulduğunda ya da "hareketi azalt" seçiliyken görüntü eksiksizdir. Sınıf ve animasyon adları k8- önekiyle başlar. */
+@keyframes k8-belir { from { opacity: 0; } to { opacity: 1; } }
+/* temel konumun iki yanında akış (tanecik, iyon) */
+@keyframes k8-kay { 0% { transform: translate(calc(var(--dx, 0px) * -1), calc(var(--dy, 0px) * -1)); opacity: 0; }
+  20%, 80% { opacity: 1; } 100% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } }
+/* uzaktan gelip temel konumda kalma */
+@keyframes k8-gel { from { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; } 15% { opacity: 1; } to { transform: translate(0, 0); opacity: 1; } }
+@keyframes k8-buyu { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes k8-don { to { transform: rotate(360deg); } }
+@keyframes k8-akis { to { stroke-dashoffset: -40; } }
+/* püskürtme sisi: görünür olup kaybolur (temel durumda görünmez) */
+@keyframes k8-sis { 0% { opacity: 0; } 20%, 70% { opacity: .5; } 100% { opacity: 0; } }
+.k8-belir { animation: k8-belir 1.2s ease both; }
+.k8-kay { animation: k8-kay 3s linear infinite both; }
+.k8-kay-yavas { animation: k8-kay 5s linear infinite both; }
+.k8-gel { animation: k8-gel 3s ease-out both; }
+.k8-buyu { transform-box: fill-box; transform-origin: center bottom; animation: k8-buyu 5s ease-out both; }
+.k8-don { transform-box: view-box; animation: k8-don 6s linear infinite; }
+.k8-akis { animation: k8-akis 1.6s linear infinite; }
+
+/* koruyucu donanım şeridi */
+.k8-kkd-kutu { background: var(--zemin); border: 1px solid var(--cizgi); border-radius: 8px; padding: .45rem .6rem; margin: .4rem 0 .6rem; }
+.k8-kkd-baslik { margin: 0 0 .25rem; font-size: .9rem; font-weight: 600; color: var(--koyu); }
+.k8-kkd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem .9rem; }
+.k8-kkd li { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
+.k8-kkd-simge { display: inline-block; width: 2rem; height: 2rem; flex: none; }
+.k8-kkd-simge svg { width: 100%; height: 100%; display: block; }
+.k8-emis { margin: 0 0 .3rem; font-size: .92rem; display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.k8-emis svg { width: 1.6rem; height: 1.6rem; flex: none; }
+.k8-emis strong { color: var(--dogru); }
+
+/* sanal boya kabini */
+.k8-model-satir { margin: .2rem 0 .5rem; font-size: .9rem; color: var(--soluk); }
+.k8-model-satir .dj-model { margin-right: .35rem; }
+.k8-ekran > h3 { margin-top: .4rem; }
+.k8-cizim { background: #fff; border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
+.k8-cizim svg { display: block; width: 100%; height: auto; }
+.k8-kaydirici { display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; align-items: center; }
+.k8-kaydirici label { grid-column: 1 / -1; }
+.k8-kaydirici .dj-deger { font-size: 1.1rem; min-width: 4.5rem; text-align: right; }
+.k8-uclar { grid-column: 1; display: flex; justify-content: space-between; font-size: .82rem; color: var(--soluk); margin-top: -.2rem; }
+.k8-olcumler { display: grid; gap: .5rem; margin: .4rem 0; }
+@media (min-width: 640px) { .k8-olcumler { grid-template-columns: 1fr 1fr; } }
+.k8-olcum { border: 1px solid var(--cizgi); border-radius: 8px; padding: .45rem .6rem; background: var(--zemin); }
+.k8-olcum h4 { margin: 0 0 .15rem; font-size: .92rem; color: var(--koyu); }
+.k8-deger { font-size: 1.45rem; font-weight: 700; color: var(--koyu); }
+.k8-tarak { display: block; width: 100%; max-width: 300px; height: auto; margin-top: .3rem; }
+.k8-durum { display: inline-block; font-weight: 700; padding: .1rem .5rem; border-radius: 6px; border: 2px solid; }
+.k8-durum.ince { color: #1F5F8B; border-color: #1F5F8B; background: #EAF2F8; }
+.k8-durum.yakin { color: var(--dogru); border-color: var(--dogru); background: var(--dogru-z); }
+.k8-durum.kalin { color: var(--yanlis); border-color: var(--yanlis); background: var(--yanlis-z); }
+.k8-durum.mesafe { color: var(--uyari); border-color: var(--uyari); background: var(--uyari-z); }
+.k8-karsilastir th[scope=row] { white-space: nowrap; }
+.k8-karsilastir td.son, .k8-karsilastir th.son { background: #EAF2F8; }
+.k8-sis { opacity: 0; animation: k8-sis 1.8s ease both; }
+.k8-boya { animation: k8-belir 1.4s ease both; animation-delay: .5s; }
+@media (prefers-reduced-motion: reduce) { .k8-sis, .k8-boya, .k8-cizim * { animation: none !important; } }
+
+/* serigrafi kartları */
+.k8-kart { display: flex; gap: .6rem; align-items: flex-start; }
+.k8-kart-gorsel { flex: none; width: 108px; border: 1px solid var(--cizgi); border-radius: 6px; overflow: hidden; background: #fff; line-height: 0; }
+.k8-kart-gorsel svg { width: 100%; height: auto; display: block; }
+@media (max-width: 480px) { .k8-kart-gorsel { width: 84px; } }
+
+</style>
+</head>
+<body>
+<a class="dj-atla" href="#dj-ana">İçeriğe geç</a>
+<div id="dj-uygulama"></div>
+<div id="dj-duyuru" class="dj-gizli" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="dj-noscript">Bu sayfadaki etkileşimli içerikler için tarayıcınızda JavaScript açık olmalıdır.</p></noscript>
+<script>window.DJ_VERI = {"birim": "8", "birim_adi": "Boya İşlemleri", "test": {"baslik": "Öğrendiklerinizi Dijital Ortamda Pekiştiriniz", "sorular": [{"no": 1, "kok": "<p>İki bileşenli epoksi astarla boyanan bir parça tamamen kuruduktan sonra çözücülü bir bezle silinmiştir. Boya filmi yumuşamamıştır. Bunun nedeni aşağıdakilerden hangisidir?<\/p>", "secenekler": [{"harf": "A", "metin": "Çözücü, filmin içinde kalarak filmi koruduğu için", "gb": "Çözücü boya kururken buharlaşır, filmde kalmaz. 8.1.1. Boyanın Yapısı ve Görevleri bölümünde çözücünün görevini yeniden okuyunuz."}, {"harf": "B", "metin": "Bağlayıcı, molekülleri birbirine bağlanarak kürlendiği için", "gb": "İki bileşenli epoksi, iki bileşenin tepkimesiyle kimyasal olarak kurur. Kürlenmiş film çözücüyle yeniden yumuşamaz; bu yüzden kimyasallara daha dayanıklıdır."}, {"harf": "C", "metin": "Pigmentler filmi sertleştirdiği için", "gb": "Bazı pigmentler filmi sertleştirir, ancak filmin çözücüyle yumuşamamasını sağlayan, kürlenmiş bağlayıcıdır. 8.1.1 bölümünde kimyasal kurumayı yeniden okuyunuz."}, {"harf": "D", "metin": "Film yalnızca çözücünün buharlaşmasıyla, yani fiziksel olarak kuruduğu için", "gb": "Fiziksel kurumada çözücü buharlaşır ve bağlayıcı film olarak kalır, ancak bağlayıcının molekülleri birbirine bağlanmaz. Çözücüye dayanım, kimyasal kurumada oluşan ağ yapısından gelir. Tekrar için: 8.1.1. Boyanın Yapısı ve Görevleri."}], "dogru": "B"}, {"no": 2, "kok": "<p>Ön işlemden geçirilen alüminyum bir levhaya son durulamadan sonra su dökülmüştür. Su yüzeyde ince bir film oluşturmamış, damlacıklara ve adacıklara ayrılmıştır. Bu durumda ne yapılmalıdır?<\/p>", "secenekler": [{"harf": "A", "metin": "Yüzey temiz olduğu için levha kurutulup astara geçilmelidir.", "gb": "Temiz bir yüzeyde su kesintisiz ince bir film hâlinde yayılır. Damlacıklara ayrılma yüzeyin henüz temiz olmadığını gösterir. 8.1.2 bölümündeki su kırılma testini yeniden okuyunuz."}, {"harf": "B", "metin": "Yüzeyde tuz kaldığı için levha daha uzun süre kurutulmalıdır.", "gb": "Yüzeyde kalan tuzlar ileride boya altında kabarcıklara yol açar; suyun damlacıklara ayrılması ise yüzeyde yağ kaldığını gösterir. Kurutmak yağı gidermez. Tekrar için: 8.1.2. Alüminyum Yüzeylerde Ön İşlem."}, {"harf": "C", "metin": "Yüzeyde yağ kaldığı için yağ alma ve durulama yinelenmelidir.", "gb": "Yüzeyde yağ kalmışsa su film yapamaz ve damlacıklara ayrılır. Yağ alma ve durulama yinelenir, ardından test yeniden yapılır."}, {"harf": "D", "metin": "Oksit tabakası yeterince kaldırılmadığı için levha çelik bilyeyle kumlanmalıdır.", "gb": "Alüminyumda çelik bilye ya da çelik kumu kullanılmaz; yüzeye gömülen demir parçacıkları boya altında korozyonu başlatır. Suyun damlacıklara ayrılması ise yüzeyde yağ kaldığını gösterir. Tekrar için: 8.1.2. Alüminyum Yüzeylerde Ön İşlem."}], "dogru": "C"}, {"no": 3, "kok": "<p>Epoksi astarla korunan alüminyum bir askerî araç kapısı dış ortamda sürekli güneş ışığı alacaktır. Kapının rengini ve parlaklığını koruması isteniyor. Son kat için en uygun boya türü aşağıdakilerden hangisidir?<\/p>", "secenekler": [{"harf": "A", "metin": "Poliüretan", "gb": "Poliüretan güneş ışığına, hava koşullarına ve aşınmaya dayanıklıdır; rengini ve parlaklığını korur. Askerî araçlarda epoksi astarın üzerine çoğunlukla poliüretan son kat uygulanır."}, {"harf": "B", "metin": "Epoksi", "gb": "Epoksinin yapışma ve korozyon dayanımı çok iyidir, ancak güneş ışığında tebeşirlenir ve rengi solar. Bu yüzden astar ve ara kat olarak kullanılır. 8.1.3 bölümündeki boya türleri tablosunu inceleyiniz."}, {"harf": "C", "metin": "Çinko tozlu astar", "gb": "Çinko tozlu astarlar çelik için kullanılır; çinko çeliği kurban anot olarak korur. Bu bir son kat değildir. Tekrar için: 8.1.3. Boya Türleri ve Astarlar."}, {"harf": "D", "metin": "Yıkama astarı", "gb": "Yıkama astarı, küçük onarım işlerinde kullanılan, metal yüzeyle tepkimeye girerek tutunan çok ince ve asidik bir astardır. Son kat olarak değil, üzerine gelecek astara zemin hazırlamak için kullanılır. Tekrar için: 8.1.3. Boya Türleri ve Astarlar."}], "dogru": "A"}, {"no": 4, "kok": "<p>Tuzluluğu yüksek bir kıyıda, dış ortamda çalışacak bir gözetleme radarının çelik taşıyıcı kulesi için boya sistemi seçilecektir. ISO 12944-2 standardına göre bu ortamın atmosfer korozivite sınıfı hangisidir?<\/p>", "secenekler": [{"harf": "A", "metin": "C2", "gb": "C2, kirliliği az kırsal bölgeler gibi düşük korozivitedeki dış ortamları kapsar. 8.1.4 bölümündeki korozivite sınıfları tablosunu inceleyiniz."}, {"harf": "B", "metin": "C3", "gb": "C3 dış ortamda kentleri, hafif sanayi bölgelerini ve tuzluluğu az olan kıyıları kapsar. Bu kulenin bulunduğu kıyıda tuzluluk yüksektir. Tekrar için: 8.1.4. Ortama Göre Boya Sistemi Seçimi."}, {"harf": "C", "metin": "C4", "gb": "C4, tuzluluğu orta düzeyde olan kıyıları kapsar. Tuzluluğu yüksek kıyılar tabloda bir üst sınıfta yer alır. Tekrar için: 8.1.4. Ortama Göre Boya Sistemi Seçimi."}, {"harf": "D", "metin": "C5", "gb": "Tuzluluğu yüksek kıyılar C5 (çok yüksek korozivite) sınıfındadır. Ortam ne kadar korozifse yüzey hazırlığına o kadar çok özen gösterilir."}], "dogru": "D"}, {"no": 5, "kok": "<p>Korona tabancasıyla boyanan silindirik bir parçanın, tabancaya bakmayan arka yüzü de toz boyayla kaplanmıştır. Bunun nedeni aşağıdakilerden hangisidir?<\/p>", "secenekler": [{"harf": "A", "metin": "Basınçlı hava, tozu parçanın arkasına üflediği için", "gb": "Basınçlı hava tozu tabancadan taşır, ancak tanecikleri parçaya yönelten elektrik alanıdır. 8.1.5 bölümündeki çalışma prensibini yeniden okuyunuz."}, {"harf": "B", "metin": "Yüklü tanecikler, elektrik alan çizgilerini izlediği için", "gb": "Alan çizgileri parçanın arkasına da kıvrılır ve eksi yüklü tanecikler bu çizgileri izler. Buna sarma etkisi denir."}, {"harf": "C", "metin": "Faraday kafesi etkisi, tozu parçanın arka yüzüne yönelttiği için", "gb": "Faraday kafesi etkisi tozu bir yere yöneltmez; alan çizgilerinin çok az ulaştığı iç köşelerde boya eksikliğine yol açar. Tekrar için: 8.1.5. Elektrostatik Toz Boya."}, {"harf": "D", "metin": "Parça topraklanmadığından toz her yöne dağıldığı için", "gb": "Topraklaması kesilen parçaya toz iyi tutunmaz ve parça kıvılcım çıkarabilir. Sarma etkisi, topraklanmış parça ile tabanca arasında oluşan elektrik alanından kaynaklanır. Tekrar için: 8.1.5. Elektrostatik Toz Boya."}], "dogru": "B"}, {"no": 6, "kok": "<p>Bir toz boyanın teknik föyünde kür koşulu \"en az 10 dakika boyunca 180 °C ve üzeri metal sıcaklığı\" olarak verilmiştir. Kalın bir alüminyum profil, fırına girdikten 14 dakika sonra 180 °C'ye ulaşmaktadır. Bu profilin doğru kürlenmesi için fırında en az kaç dakika kalması gerekir?<\/p>", "secenekler": [{"harf": "A", "metin": "4", "gb": "Isınma süresinden kür süresi çıkarılmaz. Parça önce 180 °C'ye ısınır; kür süresi bu andan sonra sayılır. Tekrar için: 8.1.5. Elektrostatik Toz Boya, Fırınlama."}, {"harf": "B", "metin": "10", "gb": "10 dakika yalnızca kür süresidir. Önemli olan fırın havasının değil parçanın kendi sıcaklığıdır; profil 180 °C'ye ancak 14. dakikada ulaşır. Tekrar için: 8.1.5. Elektrostatik Toz Boya, Fırınlama."}, {"harf": "C", "metin": "14", "gb": "Profil 14. dakikada yalnızca 180 °C'ye ulaşır; kür bu andan sonra başlar. Bu anda fırından çıkan parçada kür eksik kalır ve film yumuşak kalır. Tekrar için: 8.1.5. Elektrostatik Toz Boya, Fırınlama."}, {"harf": "D", "metin": "24", "gb": "Profil 14. dakikada 180 °C'ye ulaşır ve bu sıcaklıkta en az 10 dakika kalmalıdır: 14 + 10 = 24 dakika."}], "dogru": "D"}, {"no": 7, "kok": "<p>Hacimce katı oranı %60 olan bir boyayla 48 µm kalınlığında kuru film elde edilmek isteniyor. Kaç µm ıslak film uygulanmalıdır?<\/p>", "secenekler": [{"harf": "A", "metin": "28,8", "gb": "Bu değer 48 × 0,60 işlemiyle bulunur; 48 µm'lik bir ıslak filmin bırakacağı kuru kalınlığı verir. KFK = IFK × hacimce katı oranı bağıntısını IFK için çözünüz. Tekrar için: 8.1.6. Yaş Boya Ekipmanları ve Teknikleri, Islak Film Kalınlığı ile Kuru Film Kalınlığı."}, {"harf": "B", "metin": "48", "gb": "Boya kururken çözücü buharlaşır ve film incelir. Bu yüzden ıslak film, kuru filmden kalın uygulanır. Tekrar için: 8.1.6. Yaş Boya Ekipmanları ve Teknikleri, Islak Film Kalınlığı ile Kuru Film Kalınlığı."}, {"harf": "C", "metin": "80", "gb": "KFK = IFK × hacimce katı oranı olduğundan IFK = 48 ÷ 0,60 = 80 µm olur."}, {"harf": "D", "metin": "120", "gb": "Bu değer 48'in 0,40'a bölünmesiyle bulunur. %40, filmde kalan değil buharlaşan bölümdür; hesapta hacimce katı oranı kullanılır. Tekrar için: 8.1.6. Yaş Boya Ekipmanları ve Teknikleri, Islak Film Kalınlığı ile Kuru Film Kalınlığı."}], "dogru": "C"}, {"no": 8, "kok": "<p>Kap ömrü 3 saat olan iki bileşenli bir boya saat 9.00'da hazırlanmıştır. Saat 12.30'da karışımın koyulaştığı görülmüştür. Ne yapılmalıdır?<\/p>", "secenekler": [{"harf": "A", "metin": "Karışım kullanılmamalı, tehlikeli atık olarak ayrılmalıdır.", "gb": "Kap ömrü saat 12.00'de dolmuştur. Kap ömrü dolan boya inceltilerek kullanılmaz; tehlikeli atık olarak ayrılır."}, {"harf": "B", "metin": "Aynı sistemin incelticisiyle inceltilip kullanılmalıdır.", "gb": "Karışım hazırlandıktan sonra tepkime başlar ve boya giderek koyulaşır. Kap ömrü dolan boya inceltilerek kullanılmaz. 8.1.6 bölümündeki kıvam ayarı ve karışım açıklamasını yeniden okuyunuz."}, {"harf": "C", "metin": "Karışıma biraz daha sertleştirici eklenip kullanılmalıdır.", "gb": "Ana bileşen ile sertleştirici teknik föydeki oranda karıştırılır. Sertleştirici eklemek bu oranı bozar; kap ömrü dolan boya kullanılmaz. Tekrar için: 8.1.6. Yaş Boya Ekipmanları ve Teknikleri, Kıvam Ayarı ve Karışım."}, {"harf": "D", "metin": "Karışım bir süre dinlendirilip iyice karıştırılarak kullanılmalıdır.", "gb": "Karışım hazırlandıktan sonra tepkime sürer ve boya giderek koyulaşır; bekletmek ve karıştırmak bunu geri çevirmez. Kap ömrü dolan karışım tehlikeli atık olarak ayrılır. Tekrar için: 8.1.6. Yaş Boya Ekipmanları ve Teknikleri, Kıvam Ayarı ve Karışım."}], "dogru": "A"}, {"no": 9, "kok": "<p>Yazı içi dolgu için hazırlanan boyanın kıvamı, levhaya uygulamadan önce nasıl kontrol edilir?<\/p>", "secenekler": [{"harf": "A", "metin": "Akış kabıyla akış süresi saniye olarak ölçülür.", "gb": "Akış kabı tabanca boyalarının viskozitesini ölçer. Dolgu boyası tabanca boyasından çok daha koyu olduğu için akış kabıyla ölçülmez. Tekrar için: 8.2.2. Dolgu Boyasının Hazırlanması ve Kıvam Ayarı."}, {"harf": "B", "metin": "Aynı derinlikte oyulmuş bir deneme parçasına dolgu yapılarak sınanır.", "gb": "Kıvam karıştırma çubuğuyla gözlenir ve aynı derinlikte oyulmuş bir deneme parçasına yapılan dolguyla kontrol edilir."}, {"harf": "C", "metin": "Bileşenler hacimle ölçülür, kıvam yalnızca gözle değerlendirilir.", "gb": "Küçük miktarlarda hacimle ölçmek büyük hata yaratır; bileşenler hassas teraziyle tartılır. Kıvam çubukla gözlendikten sonra deneme parçasıyla kontrol edilir. Tekrar için: 8.2.2. Dolgu Boyasının Hazırlanması ve Kıvam Ayarı."}, {"harf": "D", "metin": "Boya koyu görünüyorsa bir seferde bol inceltici eklenir.", "gb": "İnceltici damla damla eklenir ve her eklemeden sonra kıvam yeniden denenir. Çok akıcı boya oyuktan taşar ve kururken çöker. Tekrar için: 8.2.2. Dolgu Boyasının Hazırlanması ve Kıvam Ayarı."}], "dogru": "B"}, {"no": 10, "kok": "<p>Bir öğrenci oyma yazılardaki fazla dolgu boyasını silmiş, kontrolde bazı harflerin içinin yer yer boşaldığını görmüştür. Öğrencinin uygulamasıyla ilgili aşağıdaki bilgilerden hangisi bu sonucu açıklar?<\/p>", "secenekler": [{"harf": "A", "metin": "Bezi uygun çözücüyle hafifçe nemlendirmiştir.", "gb": "Bezin uygun çözücüyle hafifçe nemlendirilmesi doğru bir uygulamadır. Sorun silme yönünden kaynaklanır. Tekrar için: 8.2.3. Oyuklara Dolgu Yapma ve Temizleme."}, {"harf": "B", "metin": "Oyukları hafif taşkın doldurmuştur.", "gb": "Boya kururken bir miktar çektiği için oyuklar hafif taşkın doldurulur. Bu doğru bir uygulamadır. Tekrar için: 8.2.3. Oyuklara Dolgu Yapma ve Temizleme."}, {"harf": "C", "metin": "Silmeyi, boya yüzeyde sertleşmeden bitirmiştir.", "gb": "Silme, föyde belirtilen zamanda ve boya yüzeyde sertleşmeden bitirilmelidir. Bu doğru bir uygulamadır. Tekrar için: 8.2.3. Oyuklara Dolgu Yapma ve Temizleme."}, {"harf": "D", "metin": "Bezi yazılarla aynı doğrultuda sürmüştür.", "gb": "Silme yazılara çapraz yönde yapılır; böylece bez boyayı oyuğun içinden çekip çıkarmaz."}], "dogru": "D"}, {"no": 11, "kok": "<p>İplik çapı 35 µm olan 125 numaralı bir serigrafi eleğinin göz açıklığı kaç µm'dir?<\/p>", "secenekler": [{"harf": "A", "metin": "45", "gb": "İplik aralığı p = 10 000 ÷ 125 = 80 µm, göz açıklığı w = 80 − 35 = 45 µm olur."}, {"harf": "B", "metin": "80", "gb": "80 µm, iki iplik merkezi arasındaki uzaklıktır (p). Göz açıklığını bulmak için bu değerden iplik çapı çıkarılır. Tekrar için: 8.3.2. Serigrafi Malzemeleri, Elek Numarası ve Göz Açıklığı."}, {"harf": "C", "metin": "90", "gb": "Bu değer elek numarasından iplik çapının çıkarılmasıyla bulunur. Elek numarası bir uzunluk değil, 1 cm'deki iplik sayısıdır; önce p = 10 000 ÷ n hesaplanır. Tekrar için: 8.3.2. Serigrafi Malzemeleri, Elek Numarası ve Göz Açıklığı."}, {"harf": "D", "metin": "115", "gb": "Bu değer iplik aralığına iplik çapının eklenmesiyle bulunur. Mürekkebin geçtiği boşluk, aralıktan iplik çapı çıkarılarak hesaplanır: w = p − d. Tekrar için: 8.3.2. Serigrafi Malzemeleri, Elek Numarası ve Göz Açıklığı."}], "dogru": "A"}, {"no": 12, "kok": "<p>Bir serigrafi kalıbı suyla yıkandığında emülsiyon sağlam kalmış, ancak desendeki en ince çizgiler açılmamıştır. Bu durumun olası nedeni ve yapılması gereken aşağıdakilerden hangisidir?<\/p>", "secenekler": [{"harf": "A", "metin": "Az pozlama yapılmıştır; pozlama süresi uzatılmalıdır.", "gb": "Az pozlanan emülsiyon yeterince sertleşmez ve yıkamada yumuşar. Bu kalıpta emülsiyon sağlam kalmıştır. 8.3.3 bölümündeki pozlama açıklamasını yeniden okuyunuz."}, {"harf": "B", "metin": "Eleğin yağı alınmamıştır; elek yeniden yağdan arındırılmalıdır.", "gb": "Elekte yağ kalırsa emülsiyon tutunmaz ve kalıpta iğne delikleri oluşur. İnce çizgilerin kapalı kalması bu sorunun belirtisi değildir. Tekrar için: 8.3.3. Baskı Kalıbının Hazırlanması ve Pozlama."}, {"harf": "C", "metin": "Fazla pozlama yapılmıştır; pozlama süresi kısaltılmalıdır.", "gb": "Fazla pozlamada ışık, filmin siyah bölgelerinin kenarlarından altına sızar ve ince çizgiler açılmaz. Doğru süre basamaklı pozlama testiyle bulunur."}, {"harf": "D", "metin": "Rakle çok yatık tutulmuştur; rakle yaklaşık 75° açıyla tutulmalıdır.", "gb": "Rakle açısı baskı sırasında mürekkebin geçişini etkiler. Bu sorun kalıp yıkanırken, yani baskıdan önce ortaya çıkmıştır; nedeni pozlamadadır. Tekrar için: 8.3.3. Baskı Kalıbının Hazırlanması ve Pozlama."}], "dogru": "C"}], "bantlar": [{"en_az": 10, "en_cok": 12, "mesaj": "Boya işlemlerinin temel kavramlarını ve hesaplamalarını büyük ölçüde kavradınız. Yanlış cevapladığınız soru varsa geri bildirimini okuyup ilgili bölümü gözden geçiriniz."}, {"en_az": 6, "en_cok": 9, "mesaj": "Öğrenme biriminin önemli bir bölümünü kavradınız. Aşağıda listelenen konuları ders kitabınızdan yeniden okuyup testi tekrar çözünüz."}, {"en_az": 0, "en_cok": 5, "mesaj": "Bazı temel kavramları yeniden çalışmanız gerekiyor. Aşağıdaki konuları ders kitabınızdan sırayla okuyunuz ve \"Neler Öğrendim?\" tablosundaki çalışma planınızı bu konulara göre güncelleyiniz."}], "konular": {"1": "Boyanın bileşenleri; fiziksel ve kimyasal kuruma (8.1.1)", "2": "Ön işlem adımları ve su kırılma testi (8.1.2)", "3": "Boya türleri ve astarlar (8.1.3)", "4": "Atmosfer korozivite sınıfları (8.1.4)", "5": "Korona tabancası ve sarma etkisi (8.1.5)", "6": "Fırınlama ve metal sıcaklığı (8.1.5)", "7": "Islak ve kuru film kalınlığı (8.1.6)", "8": "İki bileşenli boyalarda karışım ve kap ömrü (8.1.6)", "9": "Dolgu boyasının hazırlanması ve kıvam kontrolü (8.2.2)", "10": "Oyuklara dolgu yapma ve fazlalığı silme (8.2.3)", "11": "Elek numarası ve göz açıklığı (8.3.2)", "12": "Kalıbın pozlanması; az ve fazla pozlama (8.3.3)"}}, "senaryo": [{"h2": "", "h3": "", "tablolar": [{"bas": ["No", "Kitaptaki ifade", "Biçim", "Hedef süre", "Bu belgede"], "satirlar": [["1", "elektrostatik toz boyamada yüklü taneciklerin hareketini gösteren canlandırma", "Altyazılı animasyon video", "Yaklaşık 3 dakika 15 saniye", "1. bölüm"], ["2", "tabanca mesafesini ve hızını değiştirerek film kalınlığını gözlemleyebileceğiniz sanal boya kabini", "Etkileşimli benzetim", "5–8 dakika", "2. bölüm"], ["3", "serigrafi kalıbının hazırlanma ve pozlama adımlarını sıralayabileceğiniz etkileşimli etkinlik", "Etkileşimli sıralama", "3–5 dakika", "3. bölüm"], ["4", "anlık geri bildirim veren öz değerlendirme testi", "Etkileşimli test", "Yaklaşık 15 dakika", "4. bölüm ve K8-09a"]], "duz": [["1", "elektrostatik toz boyamada yüklü taneciklerin hareketini gösteren canlandırma", "Altyazılı animasyon video", "Yaklaşık 3 dakika 15 saniye", "1. bölüm"], ["2", "tabanca mesafesini ve hızını değiştirerek film kalınlığını gözlemleyebileceğiniz sanal boya kabini", "Etkileşimli benzetim", "5–8 dakika", "2. bölüm"], ["3", "serigrafi kalıbının hazırlanma ve pozlama adımlarını sıralayabileceğiniz etkileşimli etkinlik", "Etkileşimli sıralama", "3–5 dakika", "3. bölüm"], ["4", "anlık geri bildirim veren öz değerlendirme testi", "Etkileşimli test", "Yaklaşık 15 dakika", "4. bölüm ve K8-09a"]]}], "paragraflar": ["Bu belge, Boya İşlemleri öğrenme biriminin sonundaki dijital içerik kutusunda listelenen dört öğenin yapım senaryolarını verir. Kutu yalnız uzun sürümde yer alır ve dört öğe sayar; burada bunların tamamı karşılanmış, yeni öğe eklenmemiştir. Dördüncü öğenin (öz değerlendirme testi) soruları ve geri bildirimleri K8-09a belgesindedir.", "Bu senaryolara göre hazırlanmış çalışan sürüm <strong>dijital<\/strong> klasöründeki <strong>K8-09_dijital_icerik.html<\/strong> dosyasıdır. Dosya tek parçadır ve internet bağlantısı gerektirmez; bilgisayarda ve telefonda tarayıcıyla açılır. Canlandırma sessizdir; anlatımın tamamı altyazı olarak verilir, oynatma hızı düşürülebilir ve tam metin dökümü sunulur. Sahne anlatımları, benzetim mesajları, kart metinleri ve test metinleri bu belgeden ve K8-09a belgesinden doğrudan alınmıştır; belgede bir metin değiştirilirse HTML dosyası yeniden derlenmelidir."], "maddeler": []}, {"h2": "Genel Yapım İlkeleri", "h3": "", "tablolar": [], "paragraflar": [], "maddeler": ["<strong>Altyazı:<\/strong> Kitap, dijital içeriklerdeki videoların altyazılı olacağını belirtir. Tablolardaki \"Anlatım ve altyazı metni\" sütunu hem seslendirme hem altyazı metnidir. Altyazı açılıp kapatılabilir.", "<strong>Ekran okuyucu:<\/strong> Kitap, metinlerin ekran okuyucuyla okunabileceğini belirtir. Bütün düğme, kaydırıcı, kart ve görsellerin metin karşılığı bulunur; etkileşimli öğeler klavyeyle de kullanılabilir.", "<strong>Yalnız renge dayanmayan gösterim:<\/strong> Elektrik yükleri \"−\" ve \"+\" simgeleriyle, uyarılar metin ve simgeyle, kalınlık durumu sayı ve sözcükle gösterilir. Renk yalnız destekleyicidir.", "<strong>Yanıp sönme:<\/strong> Kıvılcım ve uyarı simgeleri yanıp sönmez; ani parlama efekti kullanılmaz.", "<strong>İş sağlığı ve güvenliği:<\/strong> Bütün sahnelerde çalışanlar işe uygun kişisel koruyucu donanımla gösterilir ve kabin emişi çalışır durumdadır. Güvenlik kuralına aykırı bir davranış hiçbir sahnede doğru uygulama gibi gösterilmez.", "<strong>Terimler ve ölçek:<\/strong> Kitaptaki terimler aynen kullanılır: korona tabancası, tribo tabanca, sarma etkisi, Faraday kafesi etkisi, ıslak film kalınlığı, kuru film kalınlığı, emülsiyon, pozlama. Ölçeği abartılı çizimlerde \"Ölçek temsilîdir.\" notu bulunur."]}, {"h2": "1. Canlandırma: Elektrostatik Toz Boyamada Yüklü Taneciklerin Hareketi", "h3": "Amaç ve kitaptaki ilgili bölüm", "tablolar": [], "paragraflar": ["Öğrencinin korona tabancasında toz taneciklerinin nasıl yüklendiğini, elektrik alanında nasıl hareket ettiğini, parçanın arka yüzüne nasıl sarıldığını, topraklı parçaya nasıl tutunduğunu ve iç köşelerde neden boya eksikliği oluştuğunu gözünde canlandırması amaçlanır. İlgili bölüm 8.1.5. Elektrostatik Toz Boya'dır: Çalışma Prensibi, Yapışma Prensibi, \"Faraday Kafesi Etkisi: Toz Neden İç Köşeye Girmez?\" bilgi kutusu ve Toz boyamada iş sağlığı ve güvenliği. Çizimler kitaptaki u8_toz_prensip ve u8_faraday görselleriyle uyumlu olmalıdır."], "maddeler": []}, {"h2": "1. Canlandırma: Elektrostatik Toz Boyamada Yüklü Taneciklerin Hareketi", "h3": "Hedef süre", "tablolar": [], "paragraflar": ["Yaklaşık 3 dakika 15 saniye, 11 sahne."], "maddeler": []}, {"h2": "1. Canlandırma: Elektrostatik Toz Boyamada Yüklü Taneciklerin Hareketi", "h3": "Sahne akışı", "tablolar": [{"bas": ["Sahne", "Görüntü", "Anlatım ve altyazı metni", "Süre"], "satirlar": [["1. Kabin", "Toz boya kabini genel çekim. Kabin üstünde \"Emiş çalışıyor\" göstergesi. Teknisyen toz maskesi, koruyucu gözlük, eldiven, tulum ve iletken tabanlı iş ayakkabısıyla. Alüminyum parça topraklı bir askıda; topraklama bağlantısı görünür.", "Toz boya kabinindeyiz. Emiş sistemi çalışıyor. Teknisyen toz maskesi, koruyucu gözlük, eldiven ve tulum giymiş. Boyanacak alüminyum parça topraklı bir askıda asılı.", "0:15"], ["2. Korona tabancası", "Tabancanın kesit görünümü. Yüksek gerilim üretecinden elektroda giden hat; elektrot üzerinde \"−\" simgesi. Ekranda \"birkaç on kV, yaklaşık 100 kV'a kadar\" etiketi.", "En yaygın toz boya tabancası korona tabancasıdır. Tabancanın ucundaki elektroda eksi kutuplu yüksek gerilim uygulanır. Bu gerilim tipik olarak birkaç on kilovolttur.", "0:15"], ["3. Taneciklerin yüklenmesi", "Elektrodun çevresinde iyonlaşan hava, küçük \"−\" simgeleriyle. Basınçlı havayla gelen yüksüz toz tanecikleri içi boş dairelerdir; bu bölgeden geçince \"−\" simgeli dolu dairelere dönüşür. Ağır çekim; köşede \"Ölçek temsilîdir.\"", "Elektrodun çevresindeki hava iyonlaşır. Basınçlı havayla taşınan toz tanecikleri bu bölgeden geçerken eksi yüklenir.", "0:15"], ["4. Elektrik alanı", "Tabanca ile topraklı parça arasında kesik çizgilerle alan çizgileri belirir. Yüklü tanecikler çizgileri izleyerek parçaya ilerler.", "Topraklanmış parça ile tabanca arasında bir elektrik alanı oluşur. Yüklü tanecikler alan çizgilerini izleyerek parçaya yönelir.", "0:15"], ["5. Sarma etkisi", "Silindirik bir parçanın üstten görünümü. Alan çizgileri parçanın iki yanından arkasına kıvrılır; tanecikler arka yüzde de birikir. Ekranda \"Sarma etkisi\" yazısı.", "Alan çizgileri parçanın arkasına da kıvrılır. Bu yüzden toz, tabancaya bakmayan arka yüze de sarılır. Buna sarma etkisi denir.", "0:15"], ["6. Yapışma", "Yakın çekim. \"−\" simgeli tanecik metale yaklaşınca metal yüzeyde \"+\" simgeli bir bölge belirir; aralarında çekim oku. Ardından parçaya hafif bir darbe gelir ve birkaç tanecik dökülür.", "Eksi yüklü tanecik topraklı metale yaklaşınca metalin yüzeyinde zıt yüklü bir bölge oluşur. Zıt yükler birbirini çeker ve toz yapıştırıcı olmadan tutunur. Bu çekim parçayı fırına taşımaya yeter, ama parçaya vurulursa ya da güçlü bir hava akımı gelirse toz dökülebilir.", "0:20"], ["7. Birikimin yavaşlaması", "Toz tabakası kalınlaştıkça yüzeydeki \"−\" simgeleri artar; yeni gelen tanecikler geri dönen oklarla itilir. Tabanca aynı noktada uzun tutulunca toz tabakasında küçük boşalma çizgileri belirir; ardından fırından çıkmış yüzeyde küçük kraterler ve portakal kabuğu dokusu gösterilir.", "Yüzeyde biriken toz tabakası da yük taşır ve yeni gelen tanecikleri iter. Bu yüzden birikim belli bir kalınlıktan sonra kendiliğinden yavaşlar. Tabanca aynı noktaya çok uzun tutulursa toz tabakasında küçük boşalmalar olur. Fırından sonra yüzeyde küçük kraterler ve portakal kabuğu görünümü oluşur.", "0:20"], ["8. Topraklama", "Askı çengelinde boya birikintisi büyür; topraklama bağlantısının üzerinde çarpı simgesi. Tanecikler parçaya tutunmadan dağılır; parçada \"−\" simgeleri birikir ve sabit bir kıvılcım simgesi belirir. Çengel temizlenir, bağlantı yeniden kurulur.", "Elektrostatik yöntemin en önemli koşulu iyi topraklamadır. Askı çengelleri zamanla boya birikintisiyle kaplanır ve elektriği iletmez. Topraklaması kesilen parçaya toz iyi tutunmaz. Daha da tehlikelisi, parça yük biriktirerek kıvılcım çıkarabilir. Bu yüzden askılar düzenli olarak temizlenir.", "0:20"], ["9. Faraday kafesi etkisi", "U profil kesiti. Alan çizgileri açıklığın kenarlarında sıklaşır, iç köşeye çok az çizgi ulaşır. Toz kenarlarda kalınlaşır; iç köşe neredeyse çıplak kalır ve taralı \"boya eksikliği\" bölgesiyle gösterilir.", "Elektrik alanı, iletken bir cismin uçlarında ve kenarlarında yoğunlaşır. U profil gibi parçaların iç köşelerine alan çizgileri çok az ulaşır. Toz açıklığın kenarlarında kalınlaşırken iç köşe neredeyse çıplak kalır. Buna Faraday kafesi etkisi denir.", "0:20"], ["10. Çözümler", "Üç kısa çizim art arda: (a) gerilim düşürülünce kenarlardaki çizgi yoğunluğu azalır; (b) tabanca açıklığın içine yöneltilir; (c) tribo tabancada tanecikler plastik bir tüpe sürtünerek yüklenir, daha seyrek alan çizgileriyle iç köşeye girer.", "Bu sorun; tabanca gerilimini düşürerek, tabancayı açıklığın içine yönelterek ya da tribo tabanca kullanarak azaltılabilir. Tribo tabancada tanecikler plastik bir tüpe sürtünerek yüklenir. Alanı zayıf olduğu için toz iç köşelere daha kolay girer. Ancak her toz boya sürtünmeyle iyi yüklenmez.", "0:25"], ["11. Özet", "Dört adımlık özet şeması (u8_toz_prensip ile aynı numaralama). Son karede kabin, \"Emiş çalışıyor\" göstergesi ve kişisel koruyucu donanımlı teknisyen yeniden görünür.", "Özetleyelim: Elektrot havayı iyonlaştırır. Toz tanecikleri eksi yüklenir. Tanecikler alan çizgilerini izler. Topraklı parçada oluşan zıt yük, tozu fırınlamaya kadar yüzeyde tutar. Unutmayınız: Emiş çalışmıyorsa püskürtme yapılmaz.", "0:15"]], "duz": [["1. Kabin", "Toz boya kabini genel çekim. Kabin üstünde \"Emiş çalışıyor\" göstergesi. Teknisyen toz maskesi, koruyucu gözlük, eldiven, tulum ve iletken tabanlı iş ayakkabısıyla. Alüminyum parça topraklı bir askıda; topraklama bağlantısı görünür.", "Toz boya kabinindeyiz. Emiş sistemi çalışıyor. Teknisyen toz maskesi, koruyucu gözlük, eldiven ve tulum giymiş. Boyanacak alüminyum parça topraklı bir askıda asılı.", "0:15"], ["2. Korona tabancası", "Tabancanın kesit görünümü. Yüksek gerilim üretecinden elektroda giden hat; elektrot üzerinde \"−\" simgesi. Ekranda \"birkaç on kV, yaklaşık 100 kV'a kadar\" etiketi.", "En yaygın toz boya tabancası korona tabancasıdır. Tabancanın ucundaki elektroda eksi kutuplu yüksek gerilim uygulanır. Bu gerilim tipik olarak birkaç on kilovolttur.", "0:15"], ["3. Taneciklerin yüklenmesi", "Elektrodun çevresinde iyonlaşan hava, küçük \"−\" simgeleriyle. Basınçlı havayla gelen yüksüz toz tanecikleri içi boş dairelerdir; bu bölgeden geçince \"−\" simgeli dolu dairelere dönüşür. Ağır çekim; köşede \"Ölçek temsilîdir.\"", "Elektrodun çevresindeki hava iyonlaşır. Basınçlı havayla taşınan toz tanecikleri bu bölgeden geçerken eksi yüklenir.", "0:15"], ["4. Elektrik alanı", "Tabanca ile topraklı parça arasında kesik çizgilerle alan çizgileri belirir. Yüklü tanecikler çizgileri izleyerek parçaya ilerler.", "Topraklanmış parça ile tabanca arasında bir elektrik alanı oluşur. Yüklü tanecikler alan çizgilerini izleyerek parçaya yönelir.", "0:15"], ["5. Sarma etkisi", "Silindirik bir parçanın üstten görünümü. Alan çizgileri parçanın iki yanından arkasına kıvrılır; tanecikler arka yüzde de birikir. Ekranda \"Sarma etkisi\" yazısı.", "Alan çizgileri parçanın arkasına da kıvrılır. Bu yüzden toz, tabancaya bakmayan arka yüze de sarılır. Buna sarma etkisi denir.", "0:15"], ["6. Yapışma", "Yakın çekim. \"−\" simgeli tanecik metale yaklaşınca metal yüzeyde \"+\" simgeli bir bölge belirir; aralarında çekim oku. Ardından parçaya hafif bir darbe gelir ve birkaç tanecik dökülür.", "Eksi yüklü tanecik topraklı metale yaklaşınca metalin yüzeyinde zıt yüklü bir bölge oluşur. Zıt yükler birbirini çeker ve toz yapıştırıcı olmadan tutunur. Bu çekim parçayı fırına taşımaya yeter, ama parçaya vurulursa ya da güçlü bir hava akımı gelirse toz dökülebilir.", "0:20"], ["7. Birikimin yavaşlaması", "Toz tabakası kalınlaştıkça yüzeydeki \"−\" simgeleri artar; yeni gelen tanecikler geri dönen oklarla itilir. Tabanca aynı noktada uzun tutulunca toz tabakasında küçük boşalma çizgileri belirir; ardından fırından çıkmış yüzeyde küçük kraterler ve portakal kabuğu dokusu gösterilir.", "Yüzeyde biriken toz tabakası da yük taşır ve yeni gelen tanecikleri iter. Bu yüzden birikim belli bir kalınlıktan sonra kendiliğinden yavaşlar. Tabanca aynı noktaya çok uzun tutulursa toz tabakasında küçük boşalmalar olur. Fırından sonra yüzeyde küçük kraterler ve portakal kabuğu görünümü oluşur.", "0:20"], ["8. Topraklama", "Askı çengelinde boya birikintisi büyür; topraklama bağlantısının üzerinde çarpı simgesi. Tanecikler parçaya tutunmadan dağılır; parçada \"−\" simgeleri birikir ve sabit bir kıvılcım simgesi belirir. Çengel temizlenir, bağlantı yeniden kurulur.", "Elektrostatik yöntemin en önemli koşulu iyi topraklamadır. Askı çengelleri zamanla boya birikintisiyle kaplanır ve elektriği iletmez. Topraklaması kesilen parçaya toz iyi tutunmaz. Daha da tehlikelisi, parça yük biriktirerek kıvılcım çıkarabilir. Bu yüzden askılar düzenli olarak temizlenir.", "0:20"], ["9. Faraday kafesi etkisi", "U profil kesiti. Alan çizgileri açıklığın kenarlarında sıklaşır, iç köşeye çok az çizgi ulaşır. Toz kenarlarda kalınlaşır; iç köşe neredeyse çıplak kalır ve taralı \"boya eksikliği\" bölgesiyle gösterilir.", "Elektrik alanı, iletken bir cismin uçlarında ve kenarlarında yoğunlaşır. U profil gibi parçaların iç köşelerine alan çizgileri çok az ulaşır. Toz açıklığın kenarlarında kalınlaşırken iç köşe neredeyse çıplak kalır. Buna Faraday kafesi etkisi denir.", "0:20"], ["10. Çözümler", "Üç kısa çizim art arda: (a) gerilim düşürülünce kenarlardaki çizgi yoğunluğu azalır; (b) tabanca açıklığın içine yöneltilir; (c) tribo tabancada tanecikler plastik bir tüpe sürtünerek yüklenir, daha seyrek alan çizgileriyle iç köşeye girer.", "Bu sorun; tabanca gerilimini düşürerek, tabancayı açıklığın içine yönelterek ya da tribo tabanca kullanarak azaltılabilir. Tribo tabancada tanecikler plastik bir tüpe sürtünerek yüklenir. Alanı zayıf olduğu için toz iç köşelere daha kolay girer. Ancak her toz boya sürtünmeyle iyi yüklenmez.", "0:25"], ["11. Özet", "Dört adımlık özet şeması (u8_toz_prensip ile aynı numaralama). Son karede kabin, \"Emiş çalışıyor\" göstergesi ve kişisel koruyucu donanımlı teknisyen yeniden görünür.", "Özetleyelim: Elektrot havayı iyonlaştırır. Toz tanecikleri eksi yüklenir. Tanecikler alan çizgilerini izler. Topraklı parçada oluşan zıt yük, tozu fırınlamaya kadar yüzeyde tutar. Unutmayınız: Emiş çalışmıyorsa püskürtme yapılmaz.", "0:15"]], "sure": [15, 15, 15, 15, 15, 20, 20, 20, 20, 25, 15]}], "paragraflar": [], "maddeler": []}, {"h2": "1. Canlandırma: Elektrostatik Toz Boyamada Yüklü Taneciklerin Hareketi", "h3": "Bilimsel doğruluk notları", "tablolar": [], "paragraflar": [], "maddeler": ["Toz tanecikleri eksi yüklü gösterilir. Parçaya ayrı bir \"+\" kutup bağlanmaz; \"+\" simgesi yalnız tanecik yaklaşınca metal yüzeyde oluşan zıt yüklü bölgede görünür.", "Gerilim için ekranda \"birkaç on kV, yaklaşık 100 kV'a kadar\" dışında sayı verilmez.", "Faraday sahnesinde iç köşe, dış yüzeylerden daha kolay ya da daha kalın boyanıyormuş gibi gösterilmez. Kitaptaki tanılayıcı dallanmış ağaç bu yanılgıyı ölçer.", "Alan çizgilerine yön oku konmaz. Elektrot eksi kutuplu olduğundan alanın yönü topraklı parçadan tabancaya doğrudur; eksi yüklü tanecikler ise alana ters yönde, tabancadan parçaya ilerler. Çizgilere ok konursa ya alanın yönü yanlış gösterilir ya da tanecikler okun tersine gidiyormuş gibi görünür.", "Tanecikler gerçekte birkaç on mikrometre büyüklüğündedir; çizimde abartılı gösterildikleri belirtilir."]}, {"h2": "1. Canlandırma: Elektrostatik Toz Boyamada Yüklü Taneciklerin Hareketi", "h3": "Erişilebilirlik", "tablolar": [], "paragraflar": [], "maddeler": ["<strong>Altyazı:<\/strong> Anlatım metni, sahne süresine göre en çok iki satırlık altyazı parçalarına bölünür.", "<strong>Sesli betimleme ve metin sürümü:<\/strong> \"Görüntü\" sütunundaki açıklamalar isteğe bağlı sesli betimleme olarak seslendirilir. Videonun altında, anlatım metninin ve sahne açıklamalarının tamamı ekran okuyucuyla okunabilen metin olarak verilir.", "<strong>Gösterim:<\/strong> Yükler \"−\" ve \"+\" simgeleriyle, alan çizgileri oksuz kesik çizgilerle, boya eksikliği taramayla gösterilir.", "<strong>Denetimler:<\/strong> Oynat, duraklat, geri sar ve yavaşlat düğmeleri klavyeyle kullanılabilir ve ekran okuyucuya adlarıyla okunur."]}, {"h2": "1. Canlandırma: Elektrostatik Toz Boyamada Yüklü Taneciklerin Hareketi", "h3": "İş sağlığı ve güvenliği", "tablolar": [], "paragraflar": [], "maddeler": ["Teknisyen göründüğü her sahnede toz maskesi, koruyucu gözlük, eldiven, tulum ve iletken tabanlı iş ayakkabısıyla gösterilir.", "Kabin emişinin çalıştığı, kabin üzerindeki göstergeyle sürekli görünür. Askılar ve parça topraklıdır.", "Kabin hiçbir sahnede basınçlı havayla üflenerek temizlenmez.", "Kıvılcım yalnız 8. sahnede, topraklaması kesilen parçanın tehlikesini anlatmak için ve sabit bir simgeyle gösterilir."]}, {"h2": "2. Sanal Boya Kabini", "h3": "Amaç ve kitaptaki ilgili bölüm", "tablolar": [], "paragraflar": ["Öğrencinin tabanca mesafesini ve hızını değiştirerek film kalınlığındaki değişimi gözlemlemesi; kitaptaki önerilen tabanca mesafesini, ıslak ve kuru film kalınlığı ilişkisini ve mesafe hatalarından doğan kusurları birbirine bağlaması amaçlanır. İlgili bölümler 8.1.6 (Boya Tabancaları, Püskürtme Tekniği, \"Islak Film Kalınlığı ile Kuru Film Kalınlığı\" bilgi kutusu, Boya Kusurları, Yaş boyada iş sağlığı ve güvenliği) ve 8.1.7'dir (Astar ve Son Kat Uygulaması)."], "maddeler": []}, {"h2": "2. Sanal Boya Kabini", "h3": "Hedef süre", "tablolar": [], "paragraflar": ["5–8 dakika."], "maddeler": []}, {"h2": "2. Sanal Boya Kabini", "h3": "Ekran akışı", "tablolar": [], "paragraflar": [], "maddeler": ["<strong>Hazırlık ekranı:<\/strong> Kabin emişinin çalıştığı ve sanal boyacının organik buhar filtreli maske, nitril eldiven, koruyucu gözlük ve tulum giydiği gösterilir. Ekranda şu hatırlatma bulunur: \"Boya kabininin emişi çalışmadan püskürtme yapılmaz.\" Bu ekran bir girdi değil, sabit sahne durumudur; öğrenci \"Başla\" düğmesiyle geçer.", "<strong>Püskürtme ekranı:<\/strong> Kabinde askıda dikey duran alüminyum bir levha, HVLP tabanca ve iki kaydırıcı (mesafe ve hız) bulunur. Tabanca yüzeye dik tutulur, her paso bir öncekinin yaklaşık yarısını örter, tetiğe levhanın dışında basılıp levhanın dışında bırakılır. Öğrenci \"Püskürt\" düğmesine bastığında levhada tek kat boya oluşur.", "<strong>Sonuç paneli:<\/strong> Islak film kalınlığı, kuru film kalınlığı, kalınlık durumu ve geri bildirim mesajı gösterilir. Islak film kalınlığı bir ıslak film tarağı çizimiyle de gösterilir.", "<strong>Karşılaştırma:<\/strong> Öğrencinin son üç denemesi, girdileri ve sonuçlarıyla yan yana listelenir."]}, {"h2": "2. Sanal Boya Kabini", "h3": "Sabit değerler", "tablolar": [{"bas": ["Değer", "Benzetimde kullanılan"], "satirlar": [["Boya", "Epoksi astar; kitaptaki örnek teknik föy"], ["Hacimce katı oranı", "%60"], ["Föyde önerilen kuru film kalınlığı", "60 µm"], ["Önerilen tabanca mesafesi", "15–25 cm"], ["Referans ıslak film kalınlığı", "100 µm; föydeki 60 µm kuru film için gereken ıslak kalınlık (60 ÷ 0,60)"], ["Tabanca", "HVLP tabanca, emişli boya kabininde"]], "duz": [["Boya", "Epoksi astar; kitaptaki örnek teknik föy"], ["Hacimce katı oranı", "%60"], ["Föyde önerilen kuru film kalınlığı", "60 µm"], ["Önerilen tabanca mesafesi", "15–25 cm"], ["Referans ıslak film kalınlığı", "100 µm; föydeki 60 µm kuru film için gereken ıslak kalınlık (60 ÷ 0,60)"], ["Tabanca", "HVLP tabanca, emişli boya kabininde"]]}], "paragraflar": [], "maddeler": []}, {"h2": "2. Sanal Boya Kabini", "h3": "Girdiler", "tablolar": [{"bas": ["Girdi", "Birim", "En küçük", "En büyük", "Adım", "Başlangıç değeri"], "satirlar": [["Tabanca mesafesi (d)", "cm", "5", "40", "1", "20"], ["Tabanca hızı (v), referans hıza oranla", "birimsiz (×)", "0,5", "2,0", "0,1", "1,0"]], "duz": [["Tabanca mesafesi (d)", "cm", "5", "40", "1", "20"], ["Tabanca hızı (v), referans hıza oranla", "birimsiz (×)", "0,5", "2,0", "0,1", "1,0"]]}], "paragraflar": ["Kitapta tabanca hızı için sayısal bir değer verilmez; yalnız mesafenin ve hızın sabit tutulması istenir. Bu yüzden hız, referans hıza oranla gösterilir. Kaydırıcının sol ucunda \"Yavaş\", sağ ucunda \"Hızlı\" yazar."], "maddeler": []}, {"h2": "2. Sanal Boya Kabini", "h3": "Hesaplama modeli (basitleştirilmiş öğretim modeli)", "tablolar": [], "paragraflar": ["Kitapta tabanca mesafesi ve hızı ile film kalınlığı arasında bir bağıntı yoktur. Aşağıdaki model yalnız bu iki etkinin yönünü göstermek için kurulmuş <strong>basitleştirilmiş bir öğretim modelidir.<\/strong> Ürettiği sayılar gerçek ölçüm ya da teknik föy değeri değildir. Modelde kitaptan alınan tek bağıntı, kuru film kalınlığı bağıntısıdır.", "<strong>Varsayımlar<\/strong>", "<strong>Model parametreleri (kitapta yoktur, yalnız bu benzetim için seçilmiştir):<\/strong> referans hız (1,0×), mesafe çarpanının biçimi ve \"Önerilen değere yakın\" aralığı (0,85 ≤ r ≤ 1,15).", "Ekranın üst köşesinde şu etiket sürekli görünür: \"Basitleştirilmiş öğretim modeli: Sayılar gerçek ölçüm değeri değildir; mesafe ve hızın kalınlığa etkisinin yönünü gösterir.\""], "maddeler": ["<strong>Mesafe çarpanı f(d):<\/strong> d 15 cm'den küçükse f = 15 ÷ d; d 15–25 cm aralığındaysa f = 1; d 25 cm'den büyükse f = 25 ÷ d.", "<strong>Islak film kalınlığı:<\/strong> IFK = 100 µm × f ÷ v", "<strong>Kuru film kalınlığı:<\/strong> KFK = IFK × 0,60", "<strong>Kalınlık oranı:<\/strong> r = KFK ÷ 60 µm. Bu oran ekranda gösterilmez, yalnız kalınlık durumunu belirlemek için kullanılır.", "<strong>Yuvarlama:<\/strong> Hesaplar yuvarlanmadan yapılır. IFK ve KFK ekranda en yakın tam µm değeriyle gösterilir. Sınır değerlerde eşitlik \"Önerilen değere yakın\" sayılır.", "Hız iki katına çıkınca birim alana düşen boya yarıya iner; kalınlık hızla ters orantılıdır.", "Önerilen mesafe aralığında (15–25 cm) kalınlık mesafeyle değişmez.", "Aralığın dışında tabanca yaklaştıkça kalınlık artar, uzaklaştıkça azalır; değişim mesafeyle ters orantılı alınır.", "Boyanın kıvamı, hava basıncı ve tabanca ayarı sabittir; tabanca dik tutulur ve pasolar yaklaşık yarı yarıya bindirilir.", "Tek kat uygulama hesaplanır; katlar arası bekleme ve ikinci kat benzetimde yoktur."]}, {"h2": "2. Sanal Boya Kabini", "h3": "Çıktılar", "tablolar": [{"bas": ["Çıktı", "Birim", "Gösterim"], "satirlar": [["Islak film kalınlığı (IFK)", "µm", "Tam sayı ve ıslak film tarağı çizimi"], ["Kuru film kalınlığı (KFK)", "µm", "Tam sayı; yanında \"Föyde önerilen: 60 µm\" yazısı"], ["Kalınlık durumu", "—", "\"İnce\", \"Önerilen değere yakın\" ya da \"Kalın\" sözcüğü ve simgesi. Mesafe önerilen aralığın dışındaysa yalnız \"Önce mesafeyi düzeltiniz.\" yazılır."], ["Geri bildirim mesajı", "—", "Aşağıdaki tablodaki mesajlardan biri"], ["Levha görünümü", "—", "Kalınlık arttıkça koyulaşan ve sıklaşan taramayla gösterilen boya katmanı. M1 ve M3 durumunda levhanın alt kenarında akma damlaları, M2 durumunda pürüzlü doku çizilir."]], "duz": [["Islak film kalınlığı (IFK)", "µm", "Tam sayı ve ıslak film tarağı çizimi"], ["Kuru film kalınlığı (KFK)", "µm", "Tam sayı; yanında \"Föyde önerilen: 60 µm\" yazısı"], ["Kalınlık durumu", "—", "\"İnce\", \"Önerilen değere yakın\" ya da \"Kalın\" sözcüğü ve simgesi. Mesafe önerilen aralığın dışındaysa yalnız \"Önce mesafeyi düzeltiniz.\" yazılır."], ["Geri bildirim mesajı", "—", "Aşağıdaki tablodaki mesajlardan biri"], ["Levha görünümü", "—", "Kalınlık arttıkça koyulaşan ve sıklaşan taramayla gösterilen boya katmanı. M1 ve M3 durumunda levhanın alt kenarında akma damlaları, M2 durumunda pürüzlü doku çizilir."]]}], "paragraflar": [], "maddeler": []}, {"h2": "2. Sanal Boya Kabini", "h3": "Uyarı ve geri bildirim mesajları", "tablolar": [{"bas": ["Kod", "Koşul", "Mesaj"], "satirlar": [["M1", "d &lt; 15 cm", "Tabanca yüzeye çok yakın. Dikey yüzeylerde akma ve sarkma oluşabilir. Tabancayı föyde önerilen mesafeye uzaklaştırınız."], ["M2", "d &gt; 25 cm", "Tabanca yüzeyden çok uzak. Yüzeyde portakal kabuğu görünümü ya da kuru püskürtme (mat, kumlu ve tozlu görünen yüzey) oluşabilir. Tabancayı föyde önerilen mesafeye yaklaştırınız."], ["M3", "15–25 cm ve r &gt; 1,15", "Kat çok kalın. Çok kalın kat dikey yüzeylerde akma ve sarkmaya yol açar. Tabancayı biraz daha hızlı hareket ettiriniz; gereken kalınlığa ince katlarla ulaşılır."], ["M4", "15–25 cm ve r &lt; 0,85", "Kuru film, föyde önerilen kalınlığın altında kaldı. Tabancayı biraz daha yavaş hareket ettiriniz."], ["M5", "15–25 cm ve 0,85 ≤ r ≤ 1,15", "Kalınlık, föyde önerilen değere yakın. Mesafeyi ve hızı sabit tutunuz; her pasoyu bir öncekinin yaklaşık yarısını örtecek biçimde sürdürünüz."], ["Hatırlatma", "Hazırlık ekranı", "Boya kabininin emişi çalışmadan püskürtme yapılmaz. Çözücü buharları hem solunduğunda zararlıdır hem de kolay tutuşur."]], "duz": [["M1", "d < 15 cm", "Tabanca yüzeye çok yakın. Dikey yüzeylerde akma ve sarkma oluşabilir. Tabancayı föyde önerilen mesafeye uzaklaştırınız."], ["M2", "d > 25 cm", "Tabanca yüzeyden çok uzak. Yüzeyde portakal kabuğu görünümü ya da kuru püskürtme (mat, kumlu ve tozlu görünen yüzey) oluşabilir. Tabancayı föyde önerilen mesafeye yaklaştırınız."], ["M3", "15–25 cm ve r > 1,15", "Kat çok kalın. Çok kalın kat dikey yüzeylerde akma ve sarkmaya yol açar. Tabancayı biraz daha hızlı hareket ettiriniz; gereken kalınlığa ince katlarla ulaşılır."], ["M4", "15–25 cm ve r < 0,85", "Kuru film, föyde önerilen kalınlığın altında kaldı. Tabancayı biraz daha yavaş hareket ettiriniz."], ["M5", "15–25 cm ve 0,85 ≤ r ≤ 1,15", "Kalınlık, föyde önerilen değere yakın. Mesafeyi ve hızı sabit tutunuz; her pasoyu bir öncekinin yaklaşık yarısını örtecek biçimde sürdürünüz."], ["Hatırlatma", "Hazırlık ekranı", "Boya kabininin emişi çalışmadan püskürtme yapılmaz. Çözücü buharları hem solunduğunda zararlıdır hem de kolay tutuşur."]]}], "paragraflar": ["Mesajlar şu öncelikle seçilir: Mesafe 15 cm'den küçükse yalnız M1, 25 cm'den büyükse yalnız M2 gösterilir ve kalınlık durumu verilmez. Mesafe 15–25 cm aralığındaysa r değerine göre M3, M4 ya da M5 gösterilir. Bu öncelik, kitaptaki kusur tablosuyla çelişen birleşimleri önler; örneğin çok yakından ama çok hızlı yapılan bir püskürtmede aynı anda \"ince\" ve \"akma\" iletisi çıkmaz."], "maddeler": []}, {"h2": "2. Sanal Boya Kabini", "h3": "Örnek girdi–çıktı satırları", "tablolar": [{"bas": ["d (cm)", "v", "f(d)", "IFK (µm)", "KFK (µm)", "r", "Kalınlık durumu", "Mesaj"], "satirlar": [["20", "1,0", "1", "100", "60", "1,00", "Önerilen değere yakın", "M5"], ["20", "0,8", "1", "125", "75", "1,25", "Kalın", "M3"], ["20", "2,0", "1", "50", "30", "0,50", "İnce", "M4"], ["10", "1,0", "1,5", "150", "90", "1,50", "Önce mesafeyi düzeltiniz.", "M1"], ["30", "1,0", "0,833", "83", "50", "0,83", "Önce mesafeyi düzeltiniz.", "M2"], ["12", "1,5", "1,25", "83", "50", "0,83", "Önce mesafeyi düzeltiniz.", "M1"]], "duz": [["20", "1,0", "1", "100", "60", "1,00", "Önerilen değere yakın", "M5"], ["20", "0,8", "1", "125", "75", "1,25", "Kalın", "M3"], ["20", "2,0", "1", "50", "30", "0,50", "İnce", "M4"], ["10", "1,0", "1,5", "150", "90", "1,50", "Önce mesafeyi düzeltiniz.", "M1"], ["30", "1,0", "0,833", "83", "50", "0,83", "Önce mesafeyi düzeltiniz.", "M2"], ["12", "1,5", "1,25", "83", "50", "0,83", "Önce mesafeyi düzeltiniz.", "M1"]]}], "paragraflar": ["Aşağıdaki satırlar modelle elle hesaplanmış ve doğrulanmıştır. Son satır, mesafe uyarısının kalınlık durumundan önce geldiği köşe durumunu gösterir.", "Hesap örnekleri: 30 cm'de f = 25 ÷ 30 ≈ 0,833, IFK = 100 × 0,833 ÷ 1,0 ≈ 83 µm, KFK = 83,33 × 0,60 = 50 µm. 12 cm ve 1,5× hızda f = 15 ÷ 12 = 1,25, IFK = 100 × 1,25 ÷ 1,5 ≈ 83 µm, KFK = 50 µm. Bu satırda kalınlık önerilenin altında olsa da tabanca çok yakın olduğu için yalnız M1 gösterilir."], "maddeler": []}, {"h2": "2. Sanal Boya Kabini", "h3": "Erişilebilirlik", "tablolar": [], "paragraflar": [], "maddeler": ["Kaydırıcılar klavyenin ok tuşlarıyla kullanılabilir. Ekran okuyucu her değişiklikte değeri okur; örneğin \"Tabanca mesafesi 18 santimetre\", \"Tabanca hızı referansın 1,2 katı\".", "Sonuç paneli canlı bölge olarak tanımlanır; yeni sonuç ve mesaj ekran okuyucuya otomatik olarak okunur.", "Kalınlık durumu yalnız renkle verilmez; sözcük, simge ve sayıyla gösterilir. Levha görünümünde koyuluğun yanında tarama deseni kullanılır.", "Islak film tarağı çiziminin metin karşılığı bulunur; örneğin \"Islak film tarağı: ıslak film kalınlığı 100 µm.\"", "Hazırlık ekranındaki görselin açıklaması: \"Sanal boyacı organik buhar filtreli maske, nitril eldiven, koruyucu gözlük ve tulum giymiştir. Kabin emişi çalışıyor.\""]}, {"h2": "2. Sanal Boya Kabini", "h3": "İş sağlığı ve güvenliği", "tablolar": [], "paragraflar": [], "maddeler": ["Sanal boyacı her ekranda organik buhar filtreli maske, çözücüye dayanıklı nitril eldiven, koruyucu gözlük ve tulumla görünür.", "HVLP tabanca yalnız emişli boya kabininde kullanılır; kabin emişi göstergesi her ekranda \"Çalışıyor\" durumundadır.", "Kabinde açık alev, sigara ya da kıvılcım çıkarabilecek araç gösterilmez.", "Benzetimde izosiyanatlı poliüretan boya kullanılmaz; bu boyalar hava beslemeli maske gerektirir."]}, {"h2": "3. Serigrafi Kalıbı Hazırlama ve Pozlama Adımlarını Sıralama", "h3": "Amaç ve kitaptaki ilgili bölüm", "tablolar": [], "paragraflar": ["Öğrencinin serigrafi kalıbının hazırlanma ve pozlama adımlarını kitaptaki sıraya koyması ve her adımın neden o sırada yapıldığını geri bildirimlerle kavraması amaçlanır. İlgili bölüm 8.3.3. Baskı Kalıbının Hazırlanması ve Pozlama'dır: altı numaralı adım, u8_kalip çizimi ve Kalıp hazırlamada iş sağlığı ve güvenliği. Sıralama bu altı adımla sınırlıdır. Kavram haritası etkinliğindeki işlem zinciri baskıyı ve kalıp temizliğini de içeren farklı bir dizidir; bu etkinlikte kullanılmaz."], "maddeler": []}, {"h2": "3. Serigrafi Kalıbı Hazırlama ve Pozlama Adımlarını Sıralama", "h3": "Hedef süre", "tablolar": [], "paragraflar": ["3–5 dakika."], "maddeler": []}, {"h2": "3. Serigrafi Kalıbı Hazırlama ve Pozlama Adımlarını Sıralama", "h3": "Kartlar", "tablolar": [{"bas": ["Kart başlığı", "Kart metni", "Doğru sıra"], "satirlar": [["Eleği hazırlama", "Gerili eleğin yağı elek yağ alıcısıyla alınır. Elek durulanır ve kurutulur.", "1"], ["Emülsiyon sürme", "Emülsiyon, oluk ile eleğin önce baskı yüzüne, sonra rakle yüzüne ince ve düzgün katlar hâlinde sürülür.", "2"], ["Karanlıkta kurutma", "Elek karanlıkta ve yatay olarak, baskı yüzü aşağıya bakacak biçimde tozsuz bir yerde kurutulur.", "3"], ["Pozlama", "Film eleğin baskı yüzüne yerleştirilir; yazılar rakle yüzünden bakıldığında düz okunmalıdır. Pozlama ünitesinin camı filmi eleğe sıkıca bastırır ve belirlenen süre boyunca UV ışık verilir.", "4"], ["Açma (banyo)", "Elek iki yüzünden suyla yıkanır. Işık görmemiş emülsiyon çözünür ve desen bölgesindeki gözler açılır.", "5"], ["Kurutma ve rötuş", "Kalıp kurutulur ve ışığa tutularak incelenir. İstenmeyen küçük delikler rötuş emülsiyonuyla kapatılır; çerçevenin kenarları bantlanır.", "6"]], "duz": [["Eleği hazırlama", "Gerili eleğin yağı elek yağ alıcısıyla alınır. Elek durulanır ve kurutulur.", "1"], ["Emülsiyon sürme", "Emülsiyon, oluk ile eleğin önce baskı yüzüne, sonra rakle yüzüne ince ve düzgün katlar hâlinde sürülür.", "2"], ["Karanlıkta kurutma", "Elek karanlıkta ve yatay olarak, baskı yüzü aşağıya bakacak biçimde tozsuz bir yerde kurutulur.", "3"], ["Pozlama", "Film eleğin baskı yüzüne yerleştirilir; yazılar rakle yüzünden bakıldığında düz okunmalıdır. Pozlama ünitesinin camı filmi eleğe sıkıca bastırır ve belirlenen süre boyunca UV ışık verilir.", "4"], ["Açma (banyo)", "Elek iki yüzünden suyla yıkanır. Işık görmemiş emülsiyon çözünür ve desen bölgesindeki gözler açılır.", "5"], ["Kurutma ve rötuş", "Kalıp kurutulur ve ışığa tutularak incelenir. İstenmeyen küçük delikler rötuş emülsiyonuyla kapatılır; çerçevenin kenarları bantlanır.", "6"]]}], "paragraflar": ["Kartlar ekrana şu karışık sırayla gelir: Pozlama, Kurutma ve rötuş, Eleği hazırlama, Açma (banyo), Karanlıkta kurutma, Emülsiyon sürme. Bu başlangıç sırasında hiçbir kart doğru yerinde değildir. \"Doğru sıra\" sütunu yalnız yapım ekibi içindir; öğrenciye gösterilmez.", "Her kartta u8_kalip çiziminin ilgili karesi küçük bir görsel olarak yer alır. İki kurutma kartı, başlıklarıyla (\"Karanlıkta kurutma\" ve \"Kurutma ve rötuş\") ve görselleriyle birbirinden açıkça ayrılır."], "maddeler": []}, {"h2": "3. Serigrafi Kalıbı Hazırlama ve Pozlama Adımlarını Sıralama", "h3": "Etkileşim", "tablolar": [], "paragraflar": [], "maddeler": ["Kartlar sürükle-bırakla ya da klavyeyle sıralanır: Kart seçilir, \"Yukarı taşı\" ve \"Aşağı taşı\" düğmeleriyle yeri değiştirilir.", "\"Kontrol et\" düğmesine basılınca doğru yerdeki kartlara \"Doğru yerde\", yanlış yerdekilere \"Yeri yanlış\" etiketi ve simgesi eklenir. Aşağıdaki kurallardan eşleşen ilk ikisinin geri bildirimi gösterilir.", "Üçüncü yanlış denemeden sonra \"İpucu\" düğmesi etkinleşir ve ilk kartın yerini gösterir.", "Öğrenci \"Yeniden başlat\" düğmesiyle kartları baştaki karışık sıraya döndürebilir."]}, {"h2": "3. Serigrafi Kalıbı Hazırlama ve Pozlama Adımlarını Sıralama", "h3": "Tipik yanlış sıralamalar ve geri bildirimler", "tablolar": [{"bas": ["Kural", "Koşul", "Geri bildirim"], "satirlar": [["K1", "\"Eleği hazırlama\" ilk sırada değil.", "Kalıp hazırlığı eleğin yağının alınmasıyla başlar. Yağ kalırsa emülsiyon tutunmaz, kalıpta iğne delikleri oluşur."], ["K2", "\"Karanlıkta kurutma\" ile \"Kurutma ve rötuş\" yer değiştirmiş.", "Bu işlemde iki kurutma vardır. Birincisi sürülen emülsiyonu pozlamadan önce karanlıkta kurutur; ikincisi açılmış kalıbı rötuştan önce kurutur."], ["K3", "\"Emülsiyon sürme\", \"Karanlıkta kurutma\"dan sonra.", "Karanlıkta kurutulan, eleğe sürülmüş emülsiyondur. Önce emülsiyon sürülür, sonra elek karanlıkta kurutulur."], ["K4", "\"Pozlama\", \"Karanlıkta kurutma\"dan önce.", "Film kuru eleğe yerleştirilir. Emülsiyon, pozlamadan önce karanlıkta ve yatay olarak kurutulmalıdır."], ["K5", "\"Açma (banyo)\", \"Pozlama\"dan önce.", "Işık görmemiş emülsiyon suyla yıkanınca çözünür. Pozlamadan önce yıkanan elekte desen oluşmaz; açma pozlamadan sonra yapılır."], ["K6", "\"Kurutma ve rötuş\", \"Açma (banyo)\"dan önce.", "İstenmeyen küçük delikler, kalıp açılıp ışığa tutularak incelendiğinde görülür. Rötuş bu yüzden açmadan sonra yapılır."], ["Genel", "Sıra yanlış, ama yukarıdaki kurallardan hiçbiri eşleşmiyor.", "Bazı kartların yeri yanlış. Her adımın, bir önceki adımın sonucuna ihtiyaç duyup duymadığını düşünerek yeniden deneyiniz."], ["Doğru", "Altı kart doğru sırada.", "Doğru sıra. Eleği hazırlama, emülsiyon sürme, karanlıkta kurutma, pozlama, açma ve kurutma ve rötuş adımlarıyla kalıp baskıya hazırdır. Unutmayınız: Pozlama sırasında ışık kaynağına bakılmaz ve pozlama ünitesinin kapağı kapalı tutulur."]], "duz": [["K1", "\"Eleği hazırlama\" ilk sırada değil.", "Kalıp hazırlığı eleğin yağının alınmasıyla başlar. Yağ kalırsa emülsiyon tutunmaz, kalıpta iğne delikleri oluşur."], ["K2", "\"Karanlıkta kurutma\" ile \"Kurutma ve rötuş\" yer değiştirmiş.", "Bu işlemde iki kurutma vardır. Birincisi sürülen emülsiyonu pozlamadan önce karanlıkta kurutur; ikincisi açılmış kalıbı rötuştan önce kurutur."], ["K3", "\"Emülsiyon sürme\", \"Karanlıkta kurutma\"dan sonra.", "Karanlıkta kurutulan, eleğe sürülmüş emülsiyondur. Önce emülsiyon sürülür, sonra elek karanlıkta kurutulur."], ["K4", "\"Pozlama\", \"Karanlıkta kurutma\"dan önce.", "Film kuru eleğe yerleştirilir. Emülsiyon, pozlamadan önce karanlıkta ve yatay olarak kurutulmalıdır."], ["K5", "\"Açma (banyo)\", \"Pozlama\"dan önce.", "Işık görmemiş emülsiyon suyla yıkanınca çözünür. Pozlamadan önce yıkanan elekte desen oluşmaz; açma pozlamadan sonra yapılır."], ["K6", "\"Kurutma ve rötuş\", \"Açma (banyo)\"dan önce.", "İstenmeyen küçük delikler, kalıp açılıp ışığa tutularak incelendiğinde görülür. Rötuş bu yüzden açmadan sonra yapılır."], ["Genel", "Sıra yanlış, ama yukarıdaki kurallardan hiçbiri eşleşmiyor.", "Bazı kartların yeri yanlış. Her adımın, bir önceki adımın sonucuna ihtiyaç duyup duymadığını düşünerek yeniden deneyiniz."], ["Doğru", "Altı kart doğru sırada.", "Doğru sıra. Eleği hazırlama, emülsiyon sürme, karanlıkta kurutma, pozlama, açma ve kurutma ve rötuş adımlarıyla kalıp baskıya hazırdır. Unutmayınız: Pozlama sırasında ışık kaynağına bakılmaz ve pozlama ünitesinin kapağı kapalı tutulur."]]}], "paragraflar": ["Kurallar tablodaki sırayla denetlenir."], "maddeler": []}, {"h2": "3. Serigrafi Kalıbı Hazırlama ve Pozlama Adımlarını Sıralama", "h3": "Erişilebilirlik", "tablolar": [], "paragraflar": [], "maddeler": ["Sürükle-bırakın klavye karşılığı vardır; bütün düğmeler sekme tuşuyla seçilebilir.", "Ekran okuyucu her taşımada kartın adını ve yeni sırasını okur; örneğin \"Pozlama, 4. sırada\".", "Doğru ve yanlış yerdeki kartlar yalnız renkle değil, \"Doğru yerde\" ve \"Yeri yanlış\" yazılarıyla ve simgeyle ayrılır.", "Kart görsellerinin metin açıklaması vardır. Süre sınırı yoktur."]}, {"h2": "3. Serigrafi Kalıbı Hazırlama ve Pozlama Adımlarını Sıralama", "h3": "İş sağlığı ve güvenliği", "tablolar": [], "paragraflar": [], "maddeler": ["Kart görsellerinde çalışan, nitril eldiven, gözlük ve önlükle gösterilir.", "Emülsiyon sürme ve karanlıkta kurutma görselleri sarı ışıklı karanlık odada geçer.", "Pozlama görselinde pozlama ünitesinin kapağı kapalıdır ve kimse ışık kaynağına bakmaz."]}, {"h2": "4. Öz Değerlendirme Testi", "h3": "", "tablolar": [], "paragraflar": [], "maddeler": ["<strong>İçerik:<\/strong> K8-09a belgesindeki 12 soru, seçeneklerin geri bildirimleri ve sonuç ekranı.", "<strong>Hedef süre:<\/strong> Yaklaşık 15 dakika; süre sınırı yoktur.", "<strong>Etkileşim:<\/strong> K8-09a belgesindeki \"Yayınevine not\" bölümünde tanımlandığı gibi her seçenekten sonra anlık geri bildirim verilir.", "<strong>Erişilebilirlik:<\/strong> Sorular, seçenekler ve geri bildirimler ekran okuyucuyla okunur; geri bildirim canlı bölgede otomatik olarak okunur. Seçenekler klavyeyle seçilebilir. Doğru ve yanlış bilgisi sözcükle ve simgeyle verilir. Testte görsel yoktur."]}], "kitap": {}, "kitap_adi": "Savunma Sistemleri Malzemeleri ve Yüzey İşlemleri"};</script>
+<script>
+/* Ortak motor: sayfa iskeleti, adım adım oynatıcı, öz değerlendirme testi, kart sıralama.
+   Birim dosyaları (k5.js, k7.js, k8.js) yalnız DJ.sayfa({...}) çağırır. Sözleşme: SOZLESME.md */
+(function () {
+  'use strict';
+  var DJ = window.DJ = {};
+  var V = window.DJ_VERI;
+
+  /* ---------- yardımcılar ---------- */
+  DJ.el = function (etiket, nit) {
+    var e = document.createElement(etiket);
+    if (nit) Object.keys(nit).forEach(function (k) {
+      var v = nit[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'html') e.innerHTML = v;
+      else if (k === 'text') e.textContent = v;
+      else if (k === 'class') e.className = v;
+      else if (k.slice(0, 2) === 'on' && typeof v === 'function') e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v === true ? '' : v);
+    });
+    for (var i = 2; i < arguments.length; i++) ekle(e, arguments[i]);
+    return e;
+  };
+  function ekle(e, c) {
+    if (c === null || c === undefined || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { ekle(e, x); }); return; }
+    e.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  /* Türkçe sayı biçimi: ondalık virgül; kitaptaki gibi dört basamaklı sayılar bölünmez (3600), beş ve daha çok basamakta binlik boşluk (96 485). */
+  DJ.sayi = function (x, basamak) {
+    if (basamak === undefined) basamak = 1;
+    var s = Math.abs(x).toFixed(basamak).split('.');
+    if (s[0].length > 4) s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return (x < 0 ? '–' : '') + s.join(',');
+  };
+  DJ.duyur = function (metin) {
+    var d = document.getElementById('dj-duyuru');
+    d.textContent = '';
+    setTimeout(function () { d.textContent = metin; }, 60);
+  };
+  DJ.duz = function (html) { var t = document.createElement('div'); t.innerHTML = html; return t.textContent.replace(/\s+/g, ' ').trim(); };
+  DJ.veri = V;
+
+  /* Yapım senaryosu belgesinden tablo bulma: h2 ve h3 başlangıçları, ilk sütun başlığı. */
+  DJ.tablo = function (h2, h3, ilkBaslik) {
+    var bulunan = null;
+    V.senaryo.forEach(function (b) {
+      if (bulunan) return;
+      if (h2 && b.h2.indexOf(h2) !== 0) return;
+      if (h3 && b.h3.indexOf(h3) !== 0) return;
+      b.tablolar.forEach(function (t) {
+        if (!bulunan && (!ilkBaslik || (t.bas[0] || '').indexOf(ilkBaslik) === 0)) bulunan = t;
+      });
+    });
+    if (!bulunan) throw new Error('Tablo bulunamadı: ' + h2 + ' / ' + h3 + ' / ' + ilkBaslik);
+    return bulunan;
+  };
+  /* Tablodan ilk sütunu verilen satırın istenen sütununu (HTML) döndürür. */
+  DJ.hucre = function (tablo, ilkHucre, sutun) {
+    for (var i = 0; i < tablo.duz.length; i++) if (tablo.duz[i][0] === ilkHucre) return tablo.satirlar[i][sutun === undefined ? 1 : sutun];
+    throw new Error('Satır bulunamadı: ' + ilkHucre);
+  };
+  /* Sahne tablosu (h2 başlığı verilen bölümde ilk sütunu "Sahne" olan ilk tablo): [{ad, gorsel, anlatim(HTML), anlatimDuz, sure(sn)}] */
+  DJ.sahneler = function (h2) {
+    var t = DJ.tablo(h2, null, 'Sahne');
+    var iG = t.bas.indexOf('Görüntü'), iA = -1;
+    t.bas.forEach(function (b, i) { if (b.indexOf('Anlatım') === 0) iA = i; });
+    if (!t.sure || t.sure.length !== t.duz.length) throw new Error('Sahne süreleri derleyicide okunmamış: ' + h2);
+    return t.duz.map(function (r, k) {
+      return { ad: r[0], gorsel: r[iG], anlatim: t.satirlar[k][iA], anlatimDuz: r[iA], sure: t.sure[k] };
+    });
+  };
+
+  /* ---------- sayfa iskeleti ve yönlendirme ---------- */
+  DJ.sayfa = function (cfg) {
+    var kok = document.getElementById('dj-uygulama');
+    var ust = DJ.el('header', { class: 'dj-ust' },
+      DJ.el('p', { class: 'dj-kitap', text: V.kitap_adi + ' · 10. Sınıf' }),
+      DJ.el('h1', { text: 'Öğrendiklerinizi Dijital Ortamda Pekiştiriniz' }),
+      DJ.el('p', { class: 'dj-birim', text: V.birim + '. Öğrenme Birimi: ' + V.birim_adi }));
+    var ana = DJ.el('main', { id: 'dj-ana', tabindex: '-1' });
+    kok.appendChild(ust); kok.appendChild(ana);
+    var kurulmus = {};
+    var bolumler = {};
+
+    var giris = DJ.el('section', { 'aria-labelledby': 'dj-giris-b' },
+      DJ.el('h2', { id: 'dj-giris-b', text: 'Bu öğrenme biriminin dijital içerikleri' }),
+      DJ.el('p', { text: cfg.giris || 'Aşağıdaki içeriklerden birini seçiniz.' }),
+      DJ.el('ul', { class: 'dj-kartlar' }, cfg.ogeler.map(function (o) {
+        return DJ.el('li', { class: 'dj-kart' },
+          DJ.el('span', { class: 'dj-tur', text: o.tur }),
+          DJ.el('h2', { text: o.baslik }),
+          DJ.el('p', { text: o.ozet }),
+          DJ.el('a', { class: 'dj-dugme', href: '#' + o.id, text: 'Aç', 'aria-label': o.baslik + ': aç' }));
+      })),
+      DJ.el('p', { class: 'dj-not', html: cfg.not || 'Animasyonlar sessizdir; anlatımın tamamı altyazı olarak verilir ve altyazı açılıp kapatılabilir. Her animasyon adım adım ilerletilebilir ve tam metin dökümüyle birlikte sunulur. Bütün metinler ekran okuyucuyla okunabilir; bütün işlemler klavyeyle yapılabilir.' }));
+    ana.appendChild(giris);
+
+    cfg.ogeler.forEach(function (o) {
+      var s = DJ.el('section', { class: 'dj-oge', id: 'oge-' + o.id, 'aria-labelledby': 'b-' + o.id, hidden: true },
+        DJ.el('a', { class: 'dj-dugme ikincil kucuk dj-geri', href: '#', text: '← İçeriklere dön' }),
+        DJ.el('h2', { id: 'b-' + o.id, tabindex: '-1', text: o.baslik }),
+        o.aciklama ? DJ.el('p', { class: 'dj-aciklama', html: o.aciklama }) : null);
+      var govde = DJ.el('div');
+      s.appendChild(govde);
+      ana.appendChild(s);
+      bolumler[o.id] = { kap: s, govde: govde, oge: o };
+    });
+
+    function goster() {
+      var id = decodeURIComponent(location.hash.replace(/^#/, ''));
+      var hedef = bolumler[id];
+      giris.hidden = !!hedef;
+      Object.keys(bolumler).forEach(function (k) {
+        var b = bolumler[k];
+        var acik = b === hedef;
+        b.kap.hidden = !acik;
+        if (!acik && b.durdur) b.durdur();
+      });
+      if (hedef) {
+        if (!kurulmus[id]) { kurulmus[id] = true; var r = hedef.oge.kur(hedef.govde); if (r && r.durdur) hedef.durdur = r.durdur; }
+        document.title = hedef.oge.baslik + ' · ' + V.birim + '. Öğrenme Birimi';
+        hedef.kap.querySelector('h2').focus();
+      } else {
+        document.title = V.birim + '. Öğrenme Birimi: ' + V.birim_adi + ' · Dijital İçerikler';
+        // içerikten dönülünce odak, o içeriğin "Aç" bağlantısına gelir
+        var bag = sonAcik && giris.querySelector('a[href="#' + sonAcik + '"]');
+        if (bag) bag.focus();
+      }
+      sonAcik = hedef ? id : sonAcik;
+      window.scrollTo(0, 0);
+      if (!hedef && sonAcik) { var b2 = giris.querySelector('a[href="#' + sonAcik + '"]'); if (b2) b2.scrollIntoView({ block: 'center' }); }
+    }
+    var sonAcik = null;
+    window.addEventListener('hashchange', goster);
+    /* Sayfa içi bağlantılar betikle yönlendirilir: bazı uygulama içi tarayıcılar ve anlık görüntüler
+       "#…" bağlantısıyla gezinmeyi engeller. */
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var hedef = a.getAttribute('href').slice(1);
+      e.preventDefault();
+      if (hedef === 'dj-ana') { ana.focus(); return; }
+      if (hedef === '' && history.replaceState) {
+        try { history.pushState(null, '', location.pathname + location.search); goster(); return; } catch (x) { /* yok */ }
+      }
+      location.hash = hedef;
+    });
+    goster();
+  };
+
+  /* ---------- adım adım oynatıcı ---------- */
+  /* cfg: { sahneler:[{gorsel, anlatim, anlatimDuz, sure}], ciz:function(i){return '<svg ...>'}, yazi:function(i){return html}, baslik } */
+  DJ.oynatici = function (kap, cfg) {
+    var S = cfg.sahneler, N = S.length;
+    var i = 0, oynuyor = false, t = 0, onceki = 0, istek = 0;
+    var sahne = DJ.el('div', { class: 'dj-sahne durgun', role: 'img' });
+    var yazi = DJ.el('div', { class: 'dj-yazi', 'aria-label': 'Ekrandaki yazı' });
+    var altyazi = DJ.el('div', { class: 'dj-altyazi', 'aria-hidden': 'true' });
+    var ilerleme = DJ.el('div', { class: 'dj-ilerleme', 'aria-hidden': 'true' }, DJ.el('span'));
+    var adim = DJ.el('span', { class: 'dj-adim' });
+    var bOnceki = DJ.el('button', { class: 'dj-dugme ikincil kucuk', type: 'button', text: '◀ Önceki adım' });
+    var bOynat = DJ.el('button', { class: 'dj-dugme kucuk', type: 'button' });
+    var bYeniden = DJ.el('button', { class: 'dj-dugme ikincil kucuk', type: 'button', text: '↻ Adımı yeniden oynat' });
+    var bSonraki = DJ.el('button', { class: 'dj-dugme ikincil kucuk', type: 'button', text: 'Sonraki adım ▶' });
+    var cKesintisiz = DJ.el('input', { type: 'checkbox', id: 'kes-' + cfg.id });
+    var cAltyazi = DJ.el('input', { type: 'checkbox', id: 'alt-' + cfg.id, checked: true });
+    var aciklamaGizli = DJ.el('p', { class: 'dj-gizli' });
+    /* Yavaşlatma: tarayıcı canlandırmaların hızını değiştirebiliyorsa gösterilir (Web Animations). */
+    var hizVar = typeof sahne.getAnimations === 'function';
+    var sHiz = DJ.el('select', { id: 'hiz-' + cfg.id },
+      DJ.el('option', { value: '1', text: 'Normal' }),
+      DJ.el('option', { value: '0.75', text: 'Yavaş (0,75 kat)' }),
+      DJ.el('option', { value: '0.5', text: 'Çok yavaş (0,5 kat)' }));
+    function hiz() { return hizVar ? (parseFloat(sHiz.value) || 1) : 1; }
+    function hizUygula() {
+      if (!hizVar) return;
+      var h = hiz();
+      sahne.getAnimations({ subtree: true }).forEach(function (a) { a.playbackRate = h; });
+    }
+    kap.appendChild(DJ.el('div', null,
+      sahne, yazi, altyazi, ilerleme,
+      DJ.el('div', { class: 'dj-denetim' }, adim, bOnceki, bOynat, bYeniden, bSonraki),
+      DJ.el('div', { class: 'dj-secenekler' },
+        DJ.el('label', { for: 'kes-' + cfg.id }, cKesintisiz, 'Kesintisiz oynat (adım sonunda durma)'),
+        DJ.el('label', { for: 'alt-' + cfg.id }, cAltyazi, 'Altyazıyı göster'),
+        hizVar ? DJ.el('label', { for: 'hiz-' + cfg.id, class: 'dj-hiz' }, 'Oynatma hızı', sHiz) : null),
+      aciklamaGizli));
+    // tam metin dökümü
+    var dl = DJ.el('dl', { class: 'dj-dokum' });
+    S.forEach(function (s, k) {
+      dl.appendChild(DJ.el('dt', { text: 'Adım ' + (k + 1) + ' / ' + N }));
+      dl.appendChild(DJ.el('dd', { class: 'dj-gor', text: 'Görüntü: ' + s.gorsel }));
+      var y = cfg.yazi ? cfg.yazi(k) : '';
+      if (y) dl.appendChild(DJ.el('dd', { html: 'Ekrandaki yazı: ' + y }));
+      dl.appendChild(DJ.el('dd', { html: 'Anlatım: ' + s.anlatim }));
+    });
+    kap.appendChild(DJ.el('details', { class: 'dj-ayrinti' }, DJ.el('summary', { text: 'Tam metin dökümü' }), DJ.el('div', null, dl)));
+
+    function cumleler(metin) {
+      var c = metin.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [metin];
+      return c.map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+    var parca = S.map(function (s) {
+      var c = cumleler(s.anlatimDuz), top = c.reduce(function (a, x) { return a + x.length + 12; }, 0), birikim = 0;
+      return c.map(function (x) { var bas = birikim / top; birikim += x.length + 12; return { metin: x, bas: bas }; });
+    });
+
+    function cizSahne() {
+      sahne.innerHTML = cfg.ciz(i);
+      var svg = sahne.querySelector('svg');
+      if (svg) { svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); }
+      sahne.setAttribute('aria-label', 'Adım ' + (i + 1) + ': ' + S[i].gorsel);
+      yazi.innerHTML = cfg.yazi ? cfg.yazi(i) : '';
+    }
+    function durumYaz() {
+      adim.textContent = 'Adım ' + (i + 1) + ' / ' + N;
+      bOnceki.disabled = i === 0;
+      bSonraki.disabled = i === N - 1;
+      var bitti = t >= S[i].sure * 1000;
+      bOynat.textContent = oynuyor ? '❚❚ Duraklat' : (bitti ? (i === N - 1 ? '▶ Baştan oynat' : '▶ Sonraki adımı oynat') : '▶ Oynat');
+      var oran = Math.min(1, t / (S[i].sure * 1000));
+      ilerleme.firstChild.style.width = (oran * 100) + '%';
+      altyazi.hidden = !cAltyazi.checked;
+      if (oynuyor) {
+        var p = parca[i], k = 0;
+        for (var j = 0; j < p.length; j++) if (oran >= p[j].bas) k = j;
+        altyazi.textContent = p[k].metin;
+      } else {
+        altyazi.textContent = S[i].anlatimDuz;
+      }
+      aciklamaGizli.textContent = 'Anlatım: ' + S[i].anlatimDuz;
+    }
+    function git(yeni, oynat) {
+      i = Math.max(0, Math.min(N - 1, yeni)); t = 0;
+      cizSahne();
+      if (oynat) baslat(); else { durdur(); sahne.className = 'dj-sahne durgun'; }
+      durumYaz();
+      DJ.duyur('Adım ' + (i + 1) + ' / ' + N + '. ' + S[i].gorsel);
+    }
+    function baslat() {
+      if (t >= S[i].sure * 1000) {               // adım bitmişse sonrakine geç
+        if (i === N - 1) { git(0, true); return; }
+        git(i + 1, true); return;
+      }
+      if (sahne.classList.contains('durgun')) { cizSahne(); }  // canlandırmayı baştan başlatmak için yeniden çiz
+      sahne.className = 'dj-sahne';
+      hizUygula();
+      oynuyor = true; onceki = performance.now();
+      cancelAnimationFrame(istek); istek = requestAnimationFrame(kare);
+      durumYaz();
+    }
+    function durdur() {
+      oynuyor = false; cancelAnimationFrame(istek);
+      if (!sahne.classList.contains('durgun')) sahne.className = 'dj-sahne durdu';
+      durumYaz();
+    }
+    function kare(simdi) {
+      if (!oynuyor) return;
+      t += Math.min(250, simdi - onceki) * hiz(); onceki = simdi;
+      if (t >= S[i].sure * 1000) {
+        t = S[i].sure * 1000;
+        if (cKesintisiz.checked && i < N - 1) { git(i + 1, true); return; }
+        oynuyor = false; sahne.className = 'dj-sahne durgun';
+        durumYaz(); return;
+      }
+      durumYaz();
+      istek = requestAnimationFrame(kare);
+    }
+    bOynat.addEventListener('click', function () { if (oynuyor) durdur(); else baslat(); });
+    bOnceki.addEventListener('click', function () { git(i - 1, false); });
+    bSonraki.addEventListener('click', function () { git(i + 1, false); });
+    bYeniden.addEventListener('click', function () { git(i, true); });
+    cAltyazi.addEventListener('change', durumYaz);
+    sHiz.addEventListener('change', function () { hizUygula(); DJ.duyur('Oynatma hızı: ' + sHiz.options[sHiz.selectedIndex].text + '.'); });
+    git(0, false);
+    return { durdur: function () { if (oynuyor) durdur(); } };
+  };
+
+  /* ---------- öz değerlendirme testi ---------- */
+  DJ.test = function (kap) {
+    var T = V.test, Q = T.sorular, n = 0, ilk = [];
+    var alan = DJ.el('div');
+    kap.appendChild(alan);
+    function giris() {
+      alan.innerHTML = '';
+      alan.appendChild(DJ.el('p', { text: 'Test ' + Q.length + ' çoktan seçmeli sorudan oluşur. Her soruda bir seçeneği seçtiğinizde geri bildirim ve doğru cevap hemen gösterilir. Süre sınırı yoktur; testi istediğiniz kadar tekrar çözebilirsiniz.' }));
+      alan.appendChild(DJ.el('button', { class: 'dj-dugme', type: 'button', text: 'Teste başla', onclick: function () { ilk = []; n = 0; soru(); } }));
+    }
+    function soru() {
+      var q = Q[n];
+      alan.innerHTML = '';
+      var bas = DJ.el('h3', { tabindex: '-1', class: 'dj-soru-no', text: 'Soru ' + (n + 1) + ' / ' + Q.length });
+      alan.appendChild(DJ.el('div', { class: 'dj-soru-ust' }, bas, DJ.el('span', { class: 'dj-aciklama', text: 'Doğru: ' + ilk.filter(Boolean).length })));
+      var kok = DJ.el('div', { class: 'dj-soru-kok dj-kaydir', id: 'kok-' + n, html: q.kok });
+      alan.appendChild(kok);
+      var liste = DJ.el('ul', { class: 'dj-sec-liste', 'aria-labelledby': 'kok-' + n });
+      var gbAlan = DJ.el('div');
+      var dugmeler = q.secenekler.map(function (s) {
+        var b = DJ.el('button', { type: 'button', class: 'dj-sec' },
+          DJ.el('span', { class: 'dj-harf', 'aria-hidden': 'true', text: s.harf }),
+          DJ.el('span', { class: 'dj-gizli', text: s.harf + ' seçeneği: ' }),
+          DJ.el('span', { html: s.metin }),
+          DJ.el('span', { class: 'dj-isaret' }));
+        b.addEventListener('click', function () { sec(s, dugmeler, gbAlan); });
+        liste.appendChild(DJ.el('li', null, b));
+        return b;
+      });
+      alan.appendChild(liste);
+      alan.appendChild(gbAlan);
+      bas.focus();
+    }
+    function sec(s, dugmeler, gbAlan) {
+      var q = Q[n], dogruMu = s.harf === q.dogru;
+      ilk[n] = dogruMu;
+      dugmeler.forEach(function (b, k) {
+        var h = q.secenekler[k];
+        b.disabled = true;
+        if (h.harf === q.dogru) { b.classList.add('dogru'); b.querySelector('.dj-isaret').textContent = '✓ Doğru cevap'; }
+        else if (h === s) { b.classList.add('yanlis'); b.querySelector('.dj-isaret').textContent = '✗ Seçiminiz'; }
+        if (h === s) b.classList.add('secildi');
+      });
+      gbAlan.innerHTML = '';
+      var dogruSec = q.secenekler.filter(function (x) { return x.harf === q.dogru; })[0];
+      var kutu = DJ.el('div', { class: 'dj-gb ' + (dogruMu ? 'dogru' : 'yanlis'), tabindex: '-1' },
+        DJ.el('h3', { text: dogruMu ? '✓ Doğru.' : '✗ Yanlış.' }),
+        DJ.el('p', { html: s.gb }));
+      if (!dogruMu) {
+        kutu.appendChild(DJ.el('p', null, DJ.el('strong', { text: 'Doğru cevap ' + q.dogru + ': ' }), DJ.el('span', { html: dogruSec.metin })));
+        kutu.appendChild(DJ.el('p', { html: dogruSec.gb }));
+      }
+      gbAlan.appendChild(kutu);
+      var son = n === Q.length - 1;
+      gbAlan.appendChild(DJ.el('button', { class: 'dj-dugme', type: 'button', text: son ? 'Sonucu gör' : 'Sonraki soru →',
+        onclick: function () { if (son) sonuc(); else { n++; soru(); } } }));
+      kutu.focus();
+    }
+    function sonuc() {
+      var d = ilk.filter(Boolean).length;
+      alan.innerHTML = '';
+      var bas = DJ.el('h3', { tabindex: '-1', text: 'Sonuç' });
+      alan.appendChild(bas);
+      alan.appendChild(DJ.el('p', { class: 'dj-sonuc-puan', text: d + ' / ' + Q.length }));
+      alan.appendChild(DJ.el('p', { class: 'dj-aciklama', text: Q.length + ' sorudan ' + d + ' tanesini doğru cevapladınız.' }));
+      var bant = T.bantlar.filter(function (b) { return d >= b.en_az && d <= b.en_cok; })[0];
+      if (bant) alan.appendChild(DJ.el('p', { html: bant.mesaj }));
+      var yanlislar = Q.filter(function (q, k) { return !ilk[k]; });
+      if (yanlislar.length) {
+        alan.appendChild(DJ.el('h3', { text: 'Tekrar edilecek konular' }));
+        alan.appendChild(DJ.el('ul', null, yanlislar.map(function (q) {
+          return DJ.el('li', { html: 'Soru ' + q.no + ': ' + T.konular[q.no] });
+        })));
+      }
+      alan.appendChild(DJ.el('button', { class: 'dj-dugme', type: 'button', text: 'Testi yeniden çöz', onclick: function () { ilk = []; n = 0; soru(); } }));
+      bas.focus();
+    }
+    giris();
+  };
+
+  /* ---------- kart sıralama ---------- */
+  /* cfg: { id, yonerge, kartlar:[{id, ad, metin?, aciklama?, esdeger?, gorsel?}], dogru:[id...],
+            baslangic:[id...] | 'karistir', kurallar:[{kosul:function(sira){}, mesaj}], genel, basari,
+            enFazla: 2, aciklamaDogrudaAcilir: bool, ipucuDeneme: sayı|0, kutu: 'kutu'|'sıra', bitis: metin } */
+  DJ.siralama = function (kap, cfg) {
+    var K = {}; cfg.kartlar.forEach(function (k) { K[k.id] = k; });
+    var N = cfg.dogru.length, sira, denetlendi = false, yanlisDeneme = 0, secili = null, acik = {};
+    var kutuAdi = cfg.kutu || 'kutu';
+    /* Taşıma düğmelerinin adı: tek sütunda yukarı/aşağı; ızgarada "önceki/sonraki kutuya" gibi yönsüz adlar verilebilir. */
+    var geriAd = cfg.geriEtiket || ['↑ Yukarı taşı', 'yukarı taşı'], ileriAd = cfg.ileriEtiket || ['↓ Aşağı taşı', 'aşağı taşı'];
+    function esit(a, b) { return a === b || (K[a].esdeger && K[a].esdeger === K[b].esdeger); }
+    function dogruYerde(sr, k) { return esit(sr[k], cfg.dogru[k]); }
+    function hepsiDogru(sr) { for (var k = 0; k < N; k++) if (!dogruYerde(sr, k)) return false; return true; }
+    function karistir() {
+      var s;
+      do {
+        s = cfg.dogru.slice();
+        for (var k = s.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var x = s[k]; s[k] = s[j]; s[j] = x; }
+      } while (hepsiDogru(s) || s.some(function (_, k) { return dogruYerde(s, k); }) && cfg.hicbiriYerinde);
+      return s;
+    }
+    function baslangic() { return cfg.baslangic === 'karistir' ? karistir() : cfg.baslangic.slice(); }
+    sira = baslangic();
+    kap.appendChild(DJ.el('p', { html: cfg.yonerge }));
+    var liste = DJ.el('ol', { class: 'dj-sira', 'aria-label': 'Sıralama alanı' });
+    var bitis = cfg.bitis ? DJ.el('div', { class: 'dj-bitis', text: cfg.bitis }) : null;
+    var bKontrol = DJ.el('button', { class: 'dj-dugme', type: 'button', text: 'Kontrol et' });
+    var bIpucu = cfg.ipucuDeneme ? DJ.el('button', { class: 'dj-dugme ikincil', type: 'button', text: 'İpucu', disabled: true }) : null;
+    var bBastan = DJ.el('button', { class: 'dj-dugme ikincil', type: 'button', text: 'Yeniden başlat' });
+    var mesaj = DJ.el('div', { 'aria-live': 'polite' });
+    kap.appendChild(liste);
+    if (bitis) kap.appendChild(bitis);
+    kap.appendChild(DJ.el('div', { class: 'dj-satir' }, bKontrol, bIpucu, bBastan));
+    kap.appendChild(mesaj);
+
+    function tasi(id, hedef) {
+      var k = sira.indexOf(id);
+      hedef = Math.max(0, Math.min(N - 1, hedef));
+      if (k === hedef) return;
+      sira.splice(k, 1); sira.splice(hedef, 0, id);
+      denetlendi = false; secili = id;
+      ciz();
+      DJ.duyur(K[id].ad + ' kartı ' + (hedef + 1) + '. ' + (kutuAdi === 'sıra' ? 'sıraya' : 'kutuya') + ' yerleştirildi.');
+      var d = liste.querySelector('[data-id="' + id + '"] .dj-tutamak');
+      if (d) d.focus();
+    }
+    function ciz() {
+      liste.innerHTML = '';
+      sira.forEach(function (id, k) {
+        var kart = K[id], dogru = denetlendi && dogruYerde(sira, k);
+        var durum = denetlendi ? (dogru ? '✓ Doğru yerde' : (cfg.yanlisEtiket || '✗ Yeri değişmeli')) : '';
+        var sec = DJ.el('select', { 'aria-label': kart.ad + ': ' + kutuAdi + ' seç' },
+          cfg.dogru.map(function (_, j) { return DJ.el('option', { value: j, selected: j === k, text: (j + 1) + '. ' + kutuAdi }); }));
+        sec.addEventListener('change', function () { tasi(id, +sec.value); });
+        var tutamak = DJ.el('span', { class: 'dj-tutamak', tabindex: '0', role: 'button',
+          'aria-label': kart.ad + ', ' + (k + 1) + '. ' + kutuAdi + '. Seçmek için Enter; taşımak için yukarı ve aşağı ok tuşları.', text: '⠿' });
+        var metin = '';
+        if (kart.metin) metin = kart.metin;
+        var acilacak = kart.aciklama && (acik[id] || (denetlendi && dogru && cfg.aciklamaDogrudaAcilir));
+        if (acilacak) acik[id] = true;
+        var li = DJ.el('li', null,
+          DJ.el('div', { class: 'dj-kartsira' + (secili === id ? ' secili' : '') + (denetlendi ? (dogru ? ' dogru' : ' yanlis') : ''), 'data-id': id },
+            DJ.el('span', { class: 'dj-kutuno', 'aria-hidden': 'true', text: k + 1 }),
+            DJ.el('div', { class: 'dj-kartad' }, tutamak, DJ.el('span', { text: kart.ad })),
+            metin ? DJ.el('div', { class: 'dj-kartmetin', html: metin }) : null,
+            acilacak ? DJ.el('div', { class: 'dj-kartmetin', html: kart.aciklama }) : null,
+            durum ? DJ.el('div', { class: 'dj-kartdurum', text: durum }) : null,
+            DJ.el('div', { class: 'dj-kartdenetim' },
+              DJ.el('button', { class: 'dj-dugme ikincil kucuk', type: 'button', text: geriAd[0], disabled: k === 0, 'aria-label': kart.ad + ': ' + geriAd[1], onclick: function () { tasi(id, k - 1); } }),
+              DJ.el('button', { class: 'dj-dugme ikincil kucuk', type: 'button', text: ileriAd[0], disabled: k === N - 1, 'aria-label': kart.ad + ': ' + ileriAd[1], onclick: function () { tasi(id, k + 1); } }),
+              sec)));
+        tutamak.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); tasi(id, k - 1); }
+          else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); tasi(id, k + 1); }
+          else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); secili = secili === id ? null : id; ciz(); var t = liste.querySelector('[data-id="' + id + '"] .dj-tutamak'); if (t) t.focus(); }
+        });
+        surukle(tutamak, id);
+        liste.appendChild(li);
+      });
+    }
+    /* İşaretçiyle (fare ve dokunma) sürükleme */
+    function surukle(tutamak, id) {
+      tutamak.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        var kart = tutamak.closest('.dj-kartsira');
+        kart.classList.add('surukleniyor');
+        try { tutamak.setPointerCapture(e.pointerId); } catch (x) { /* yok */ }
+        /* Hedef, işaretçiye en yakın karttır (iki boyutlu uzaklık); kart o kartın yerine geçer.
+           Böylece tek sütunda da kartların ızgarada dizildiği düzenlerde de aynı kural çalışır. */
+        var hedef;
+        function hareket(ev) {
+          var kartlar = Array.prototype.slice.call(liste.querySelectorAll('.dj-kartsira'));
+          var k = kartlar.indexOf(kart), j = k, enYakin = Infinity;
+          kartlar.forEach(function (c, i) {
+            var r = c.getBoundingClientRect();
+            var dx = Math.max(r.left - ev.clientX, 0, ev.clientX - r.right), dy = Math.max(r.top - ev.clientY, 0, ev.clientY - r.bottom);
+            var u = dx * dx + dy * dy;
+            if (u < enYakin) { enYakin = u; j = i; }
+          });
+          kartlar.forEach(function (c, i) { c.style.boxShadow = i === j && j !== k ? '0 0 0 4px var(--vurgu)' : ''; });
+          hedef = j;
+        }
+        function birak() {
+          tutamak.removeEventListener('pointermove', hareket);
+          tutamak.removeEventListener('pointerup', birak);
+          tutamak.removeEventListener('pointercancel', birak);
+          kart.classList.remove('surukleniyor');
+          var k = sira.indexOf(id);
+          if (hedef === undefined || hedef === k) ciz(); else tasi(id, hedef);
+        }
+        tutamak.addEventListener('pointermove', hareket);
+        tutamak.addEventListener('pointerup', birak);
+        tutamak.addEventListener('pointercancel', birak);
+      });
+    }
+    bKontrol.addEventListener('click', function () {
+      denetlendi = true;
+      var d = 0; for (var k = 0; k < N; k++) if (dogruYerde(sira, k)) d++;
+      ciz();
+      mesaj.innerHTML = '';
+      if (d === N) {
+        Object.keys(K).forEach(function (x) { acik[x] = true; });
+        ciz();
+        mesaj.appendChild(DJ.el('div', { class: 'dj-mesaj basari' }, DJ.el('p', { html: '<strong>✓ ' + cfg.basari + '</strong>' })));
+        if (bIpucu) bIpucu.disabled = true;
+        return;
+      }
+      yanlisDeneme++;
+      var kutu = DJ.el('div', { class: 'dj-mesaj' }, DJ.el('p', null, DJ.el('strong', { text: N + ' karttan ' + d + ' kart doğru yerde.' })));
+      var eslesen = cfg.kurallar.filter(function (r) { return r.kosul(sira); }).slice(0, cfg.enFazla || 2);
+      if (!eslesen.length) kutu.appendChild(DJ.el('p', { html: cfg.genel }));
+      eslesen.forEach(function (r) { kutu.appendChild(DJ.el('p', { html: r.mesaj })); });
+      mesaj.appendChild(kutu);
+      if (bIpucu && yanlisDeneme >= cfg.ipucuDeneme) bIpucu.disabled = false;
+    });
+    if (bIpucu) bIpucu.addEventListener('click', function () {
+      if (typeof cfg.ipucu === 'function') {
+        mesaj.appendChild(DJ.el('div', { class: 'dj-mesaj' }, DJ.el('p', { html: cfg.ipucu(sira.slice()) })));
+        return;
+      }
+      for (var k = 0; k < N; k++) if (!dogruYerde(sira, k)) {
+        var ad = K[cfg.dogru[k]].ad;
+        mesaj.appendChild(DJ.el('div', { class: 'dj-mesaj' }, DJ.el('p', { html: 'İpucu: "' + ad + '" kartı ' + (k + 1) + '. ' + kutuAdi + 'dadır.' })));
+        return;
+      }
+    });
+    bBastan.addEventListener('click', function () {
+      sira = baslangic(); denetlendi = false; yanlisDeneme = 0; secili = null; acik = {};
+      mesaj.innerHTML = ''; if (bIpucu) bIpucu.disabled = true; ciz();
+      DJ.duyur('Kartlar başlangıç sırasına döndü.');
+    });
+    ciz();
+    // yardımcılar dışarıya: kurallar sıra dizisi üzerinde çalışır
+    return { sira: function () { return sira.slice(); } };
+  };
+  DJ.once = function (sira, a, b) { return sira.indexOf(a) < sira.indexOf(b); };
+})();
+
+</script>
+<script>
+/* k8_a_ortak.js */
+/* 8. Öğrenme Birimi: ortak yardımcılar (K8.y). Diğer k8_*.js parçaları ve k8.js bunları kullanır.
+   Kaynak metin erişimi (bölüm, tırnak), SVG yazı/animasyon yardımcıları, kişisel koruyucu donanım simgeleri. */
+(function () {
+  'use strict';
+  var K8 = window.K8 = window.K8 || {};
+  K8.kur = K8.kur || {};
+  var Y = K8.y = {};
+
+  /* ---------- kaynak erişimi ---------- */
+  /* h2 ve h3 başlangıçlarıyla bölüm(ler)in paragraf ve madde listesi (HTML); bulunamazsa hata. */
+  Y.bolum = function (h2, h3) {
+    var b = DJ.veri.senaryo.filter(function (s) {
+      return s.h2.indexOf(h2) === 0 && (h3 === null || h3 === undefined || s.h3.indexOf(h3) === 0);
+    });
+    if (!b.length) throw new Error('Bölüm bulunamadı: ' + h2 + ' / ' + h3);
+    var p = [], m = [];
+    b.forEach(function (s) { p = p.concat(s.paragraflar); m = m.concat(s.maddeler); });
+    return { paragraflar: p, maddeler: m };
+  };
+  /* Düz metin listesinde desene uyan ilk eşleşme; yoksa hata. */
+  Y.bul = function (liste, desen) {
+    for (var i = 0; i < liste.length; i++) {
+      var m = DJ.duz(liste[i]).match(desen);
+      if (m) return m;
+    }
+    throw new Error('Kaynakta bulunamadı: ' + desen);
+  };
+  /* Metindeki çift tırnaklı ifadeler. */
+  Y.tirnaklar = function (metin) {
+    var m = DJ.duz(metin).match(/"([^"]+)"/g);
+    if (!m) throw new Error('Tırnaklı ifade yok: ' + metin);
+    return m.map(function (x) { return x.slice(1, -1); });
+  };
+  /* Tabloda ilk hücresi verilen metinle başlayan satırın sütunu (HTML). */
+  Y.satir = function (tablo, bas, sutun) {
+    for (var i = 0; i < tablo.duz.length; i++) if (tablo.duz[i][0].indexOf(bas) === 0) return tablo.satirlar[i][sutun];
+    throw new Error('Satır bulunamadı: ' + bas);
+  };
+  Y.buyukHarf = function (s) { return s.charAt(0).toLocaleUpperCase('tr') + s.slice(1); };
+  Y.kac = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+  /* ---------- SVG yardımcıları ---------- */
+  Y.R = { koyu: '#1F2D3D', gri: '#566573', mor: '#5B2C6F', toz: '#E67E22', tozK: '#A04000', metal: '#BFC9CA', metalK: '#5D6D7E',
+    alan: '#6C7A89', kirmizi: '#B03A2E', yesil: '#1E7B3A', mavi: '#1F78B4', zemin: '#F4F6F7', sari: '#F4D03F' };
+  var R = Y.R;
+  /* Beyaz haleli yazı: o = { b: boyut, k: kalın, r: renk, h: hizalama, z: hale rengi, zs: hale kalınlığı, i: italik } */
+  Y.yazi = function (x, y, m, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '" font-size="' + (o.b || 22) + '"' + (o.k ? ' font-weight="bold"' : '') + (o.i ? ' font-style="italic"' : '') +
+      ' fill="' + (o.r || R.koyu) + '"' + (o.h ? ' text-anchor="' + o.h + '"' : '') +
+      ' paint-order="stroke" stroke="' + (o.z || '#fff') + '" stroke-width="' + (o.zs === undefined ? 5 : o.zs) + '" stroke-linejoin="round">' + Y.kac(m) + '</text>';
+  };
+  /* Animasyon sınıfı ve gecikmesi (saniye); ek: CSS değişkenleri (--dx, --dy). */
+  Y.an = function (sinif, gecikme, ek) {
+    return ' class="' + sinif + '" style="animation-delay:' + (Math.round((gecikme || 0) * 100) / 100) + 's' + (ek ? ';' + ek : '') + '"';
+  };
+  /* Topraklama simgesi: (x, y) simgenin üst çizgisinin ortası */
+  Y.toprak = function (x, y, renk, k) {
+    renk = renk || R.koyu; k = k || 1;
+    return '<path d="M' + (x - 22 * k) + ' ' + y + ' h' + (44 * k) + ' M' + (x - 14 * k) + ' ' + (y + 9 * k) + ' h' + (28 * k) + ' M' + (x - 6 * k) + ' ' + (y + 18 * k) + ' h' + (12 * k) + '" stroke="' + renk + '" stroke-width="3" fill="none"/>';
+  };
+  /* Emiş (fan) simgesi: merkez (x, y), yarıçap r; a: animasyon niteliği (döner) */
+  Y.fan = function (x, y, r, a, renk) {
+    renk = renk || R.yesil;
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" stroke="' + renk + '" stroke-width="2.5"/><g' + (a || '') + '>';
+    for (var k = 0; k < 3; k++) {
+      s += '<path d="M' + x + ' ' + y + ' q' + (r * 0.15) + ' ' + (-r * 0.85) + ' ' + (r * 0.75) + ' ' + (-r * 0.55) + ' z" fill="' + renk + '" transform="rotate(' + (k * 120) + ' ' + x + ' ' + y + ')"/>';
+    }
+    return s + '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.18) + '" fill="' + renk + '"/></g>';
+  };
+
+  /* ---------- kişisel koruyucu donanım simgeleri (48 × 48 kutu) ---------- */
+  var SIMGE = {
+    'toz-maskesi': '<path d="M9 21 L2 15 M39 21 L46 15" stroke="#566573" stroke-width="2.5" fill="none"/>' +
+      '<path d="M9 19 Q24 3 39 19 L37 32 Q24 46 11 32 Z" fill="#FDFEFE" stroke="#566573" stroke-width="2.5"/>' +
+      '<circle cx="24" cy="29" r="4.5" fill="#D5D8DC" stroke="#566573" stroke-width="2"/>' +
+      '<g fill="#AAB7B8"><circle cx="16" cy="22" r="1.4"/><circle cx="32" cy="22" r="1.4"/><circle cx="20" cy="15" r="1.4"/><circle cx="28" cy="15" r="1.4"/></g>',
+    'buhar-maskesi': '<path d="M12 15 L4 9 M36 15 L44 9" stroke="#566573" stroke-width="2.5" fill="none"/>' +
+      '<path d="M13 14 Q24 5 35 14 L35 30 Q24 42 13 30 Z" fill="#AEB6BF" stroke="#424949" stroke-width="2.5"/>' +
+      '<circle cx="9" cy="31" r="8.5" fill="#424949"/><circle cx="9" cy="31" r="4" fill="#C39BD3"/>' +
+      '<circle cx="39" cy="31" r="8.5" fill="#424949"/><circle cx="39" cy="31" r="4" fill="#C39BD3"/>',
+    'gozluk': '<path d="M2 23 H46" stroke="#566573" stroke-width="3"/>' +
+      '<rect x="6" y="13" width="36" height="21" rx="9" fill="#D6EAF8" stroke="#1F3B57" stroke-width="3"/>' +
+      '<path d="M24 14 V24" stroke="#1F3B57" stroke-width="2"/><path d="M19 34 Q24 27 29 34" fill="#fff" stroke="#1F3B57" stroke-width="2.5"/>' +
+      '<path d="M11 18 l5 -2" stroke="#fff" stroke-width="2"/>',
+    'eldiven': '<path d="M14 45 V24 Q14 20 17 20 Q20 20 20 24 V11 Q20 7 23 7 Q26 7 26 11 V9 Q26 5 29 5 Q32 5 32 9 V12 Q32 9 35 9 Q38 9 38 12 V30 L41 25 Q44 22 46 25 L40 38 Q36 45 30 45 Z" fill="#F5B041" stroke="#1F3B57" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M26 11 V24 M32 12 V24" stroke="#1F3B57" stroke-width="1.6" fill="none"/>',
+    'nitril-eldiven': '<path d="M14 45 V24 Q14 20 17 20 Q20 20 20 24 V11 Q20 7 23 7 Q26 7 26 11 V9 Q26 5 29 5 Q32 5 32 9 V12 Q32 9 35 9 Q38 9 38 12 V30 L41 25 Q44 22 46 25 L40 38 Q36 45 30 45 Z" fill="#5DADE2" stroke="#1F3B57" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M26 11 V24 M32 12 V24" stroke="#1F3B57" stroke-width="1.6" fill="none"/>',
+    'tulum': '<path d="M17 5 H31 L40 12 L45 30 L39 32 L35 20 V45 H27 L24 30 L21 45 H13 V20 L9 32 L3 30 L8 12 Z" fill="#85C1E9" stroke="#1F3B57" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M24 6 V28" stroke="#1F3B57" stroke-width="2"/><path d="M19 5 L24 11 L29 5" fill="none" stroke="#1F3B57" stroke-width="2"/>',
+    'ayakkabi': '<path d="M4 31 Q4 16 13 16 L20 16 L26 24 L39 26 Q46 28 46 34 L4 34 Z" fill="#7F8C8D" stroke="#1F3B57" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<rect x="4" y="34" width="42" height="5" fill="#1F3B57"/><path d="M25 39 V42 M18 42 H32 M21 45 H29" stroke="#1F3B57" stroke-width="2" fill="none"/>',
+    'onluk': '<path d="M18 7 Q24 1 30 7" fill="none" stroke="#1F3B57" stroke-width="2.2"/>' +
+      '<path d="M17 7 H31 L31 17 L40 20 L37 45 H11 L8 20 L17 17 Z" fill="#FDFEFE" stroke="#1F3B57" stroke-width="2.2" stroke-linejoin="round"/>' +
+      '<path d="M8 21 L2 25 M40 21 L46 25" stroke="#1F3B57" stroke-width="2" fill="none"/><rect x="18" y="27" width="12" height="9" fill="none" stroke="#1F3B57" stroke-width="1.8"/>'
+  };
+  /* SVG içinde simge: sol üst (x, y), kenar s */
+  Y.kkd = function (tur, x, y, s) {
+    if (!SIMGE[tur]) throw new Error('Simge yok: ' + tur);
+    return '<g transform="translate(' + x + ' ' + y + ') scale(' + (s / 48) + ')">' + SIMGE[tur] + '</g>';
+  };
+  /* HTML şerit: [[tur, ad], …] → simgeli liste */
+  Y.kkdSerit = function (liste, etiket) {
+    return DJ.el('ul', { class: 'k8-kkd', 'aria-label': etiket }, liste.map(function (p) {
+      var s = DJ.el('span', { class: 'k8-kkd-simge', 'aria-hidden': 'true', html: '<svg viewBox="0 0 48 48" focusable="false">' + SIMGE[p[0]] + '</svg>' });
+      return DJ.el('li', null, s, DJ.el('span', { text: p[1] }));
+    }));
+  };
+})();
+
+/* k8_b_anim.js */
+/* 8. Öğrenme Birimi, 1. öğe: Elektrostatik toz boyamada yüklü taneciklerin hareketi (K8.kur.animasyon).
+   Sessiz, altyazılı, adım adım çizim animasyonu; sahneler, anlatım ve süreler K8-09b 1. bölümden okunur.
+   Bilimsel doğruluk: tanecikler eksi yüklüdür; parçada ayrı "+" kutup yoktur, "+" yalnız tanecik yaklaşınca metalde
+   oluşan zıt yüklü bölgede görünür; gerilim yalnız kaynaktaki etiketle verilir; Faraday sahnesinde iç köşe dış
+   yüzeylerden kolay ya da kalın boyanmaz; abartılı tanecik çizimlerinde "Ölçek temsilîdir." notu vardır.
+   Her sahnenin hareketsiz görüntüsü eksiksizdir; "önce … sonra" anlatılan durumlar yan yana çizilir. */
+(function () {
+  'use strict';
+  var K8 = window.K8 = window.K8 || {};
+  K8.kur = K8.kur || {};
+  var Y = K8.y, R = Y.R, yazi = Y.yazi, an = Y.an;
+  var S = DJ.sahneler('1. Canlandırma');
+
+  /* Cümle başlangıç zamanları (sn): motorun altyazı bölme kuralıyla aynı; görüntüler anlatımla eşzamanlı belirir. */
+  function cumleler(m) {
+    var c = m.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g) || [m];
+    return c.map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  var T = S.map(function (s) {
+    var c = cumleler(s.anlatimDuz), top = c.reduce(function (a, x) { return a + x.length + 12; }, 0), b = 0;
+    return c.map(function (x) { var z = b / top * s.sure; b += x.length + 12; return Math.round(z * 10) / 10; });
+  });
+  /* Görüntü sütunundaki tırnaklı ekran yazıları */
+  function tirnak(i, desen) {
+    var t = Y.tirnaklar(S[i].gorsel).filter(function (x) { return desen.test(x); });
+    if (!t.length) throw new Error('Canlandırma: ' + (i + 1) + '. sahnede ekran yazısı bulunamadı: ' + desen);
+    return t[0];
+  }
+  var EMIS = tirnak(0, /Emiş/), GERILIM = tirnak(1, /kV/), OLCEK = tirnak(2, /Ölçek/), SARMA = tirnak(4, /Sarma/), EKSIK = tirnak(8, /eksikli/);
+  var OZET = cumleler(S[10].anlatimDuz).slice(0, 4);
+  OZET[0] = OZET[0].replace(/^Özetleyelim:\s*/, '');
+  if (OZET.length !== 4 || /:/.test(OZET[0])) throw new Error('Canlandırma: özet cümleleri okunamadı');
+
+  /* ---------- SVG yardımcıları ---------- */
+  function isaret(ad, renk) {
+    return '<marker id="k8-a-m-' + ad + '" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">' +
+      '<path d="M0,0 L14,7 L0,14 z" fill="' + renk + '"/></marker>';
+  }
+  var DEFS = '<defs>' + isaret('alan', R.alan) + isaret('koyu', R.koyu) + isaret('kirmizi', R.kirmizi) + isaret('yesil', R.yesil) + isaret('mor', R.mor) +
+    '<pattern id="k8-a-tarama" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#FADBD8"/><rect width="3.5" height="9" fill="#B03A2E"/></pattern></defs>';
+  function svg(ic) {
+    return '<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif">' + DEFS +
+      '<rect width="640" height="400" fill="#fff"/>' + ic + '</svg>';
+  }
+  function g(a, ic) { return '<g' + (a || '') + '>' + ic + '</g>'; }
+  /* toz taneciği: tur 'yuklu' (eksi yüklü, "−"), 'bos' (yüksüz, içi boş), 'dolu' (işaretsiz) */
+  function tanecik(x, y, tur, a, r) {
+    r = r || 13;
+    var bos = tur === 'bos';
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (bos ? '#fff' : R.toz) + '" stroke="' + (bos ? R.toz : R.tozK) + '" stroke-width="' + (bos ? 3 : 2) + '"/>';
+    if (tur === 'yuklu') s += '<text x="' + x + '" y="' + (y + Math.round(r * 0.52)) + '" font-size="' + Math.max(18, Math.round(r * 1.6)) + '" font-weight="bold" text-anchor="middle" fill="#fff">−</text>';
+    return g(a, s);
+  }
+  function isaretYaz(x, y, m, renk, b, a, z) {
+    return '<text' + (a || '') + ' x="' + x + '" y="' + y + '" font-size="' + (b || 24) + '" font-weight="bold" text-anchor="middle" fill="' + renk + '"' +
+      (z ? ' paint-order="stroke" stroke="' + z + '" stroke-width="4" stroke-linejoin="round"' : '') + '>' + m + '</text>';
+  }
+  function iyon(x, y, a, b) { return isaretYaz(x, y, '−', R.mor, b || 26, a); }
+  function arti(x, y, a, b) { return isaretYaz(x, y, '+', R.kirmizi, b || 24, a); }
+  function okCiz(x1, y1, x2, y2, renk, o) {
+    o = o || {};
+    return '<line' + (o.a || '') + ' x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + R[renk] + '" stroke-width="' + (o.k || 3.5) + '"' +
+      (o.kesik ? ' stroke-dasharray="' + o.kesik + '"' : '') + ' marker-end="url(#k8-a-m-' + renk + ')"/>';
+  }
+  /* İkinci dereceden Bézier üzerinde nokta ve birim teğet */
+  function bez(p, u) {
+    var a = (1 - u) * (1 - u), b = 2 * (1 - u) * u, c = u * u;
+    var dx = 2 * (1 - u) * (p[2] - p[0]) + 2 * u * (p[4] - p[2]), dy = 2 * (1 - u) * (p[3] - p[1]) + 2 * u * (p[5] - p[3]), l = Math.sqrt(dx * dx + dy * dy) || 1;
+    return { x: a * p[0] + b * p[2] + c * p[4], y: a * p[1] + b * p[3] + c * p[5], tx: dx / l, ty: dy / l };
+  }
+  function yol(p) { return 'M' + p[0] + ' ' + p[1] + ' Q' + p[2] + ' ' + p[3] + ' ' + p[4] + ' ' + p[5]; }
+  /* Alan çizgisi: oksuz kesik çizgi. Elektrot eksi kutuplu olduğundan alanın yönü parçadan tabancaya doğrudur;
+     eksi yüklü tanecikler ise tabancadan parçaya ilerler. Yanlış yön öğretmemek için çizgilere ok konmaz
+     (K8-09b "oklu kesik çizgi" der; bilimsel doğruluk öncelikli tutuldu). Ok yalnız { uc: true } ile eklenir. */
+  function alan(p, a, o) {
+    o = o || {};
+    return '<path' + (a || '') + ' d="' + (typeof p === 'string' ? p : yol(p)) + '" fill="none" stroke="' + R.alan + '" stroke-width="' + (o.k || 2.5) + '" stroke-dasharray="9 6"' +
+      (o.uc === true ? ' marker-end="url(#k8-a-m-alan)"' : '') + '/>';
+  }
+  /* Çizgiler boyunca ilerleyen tanecikler (temel konum + teğet yönünde kayma) */
+  function akanlar(cizgiler, us, gecikme, tur, r, kayma) {
+    var s = '', j = 0;
+    cizgiler.forEach(function (p) {
+      us.forEach(function (u) {
+        var q = bez(p, u), k = kayma || 18;
+        s += tanecik(Math.round(q.x), Math.round(q.y), tur || 'yuklu', an('k8-kay', gecikme + (j++ % 5) * 0.55, '--dx:' + Math.round(q.tx * k) + 'px;--dy:' + Math.round(q.ty * k) + 'px'), r);
+      });
+    });
+    return s;
+  }
+  /* Korona tabancası (yandan), elektrot ucu (x, y), ölçek s */
+  function tabanca(x, y, s, a) {
+    return g(a, '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')">' +
+      '<path d="M-150 26 l-14 78 h32 l12 -78 z" fill="#5D6D7E" stroke="#424949" stroke-width="2"/>' +
+      '<path d="M-188 26 Q-204 90 -214 140" fill="none" stroke="#AAB7B8" stroke-width="9"/>' +
+      '<rect x="-200" y="-26" width="142" height="52" rx="10" fill="#5D6D7E" stroke="#424949" stroke-width="2"/>' +
+      '<path d="M-60 -24 L-16 -8 L-16 8 L-60 24 Z" fill="#85929E" stroke="#424949" stroke-width="2"/>' +
+      '<line x1="-16" y1="0" x2="0" y2="0" stroke="' + R.koyu + '" stroke-width="5"/></g>');
+  }
+  /* Askıda topraklı parça: levha (x, y, w, h), askı rayı ve topraklama */
+  function parca(x, y, w, h) {
+    var cx = x + w / 2;
+    return '<line x1="' + (cx - 60) + '" y1="' + (y - 46) + '" x2="' + (cx + 60) + '" y2="' + (y - 46) + '" stroke="#5D6D7E" stroke-width="6"/>' +
+      '<path d="M' + cx + ' ' + (y - 46) + ' V' + y + '" stroke="' + R.koyu + '" stroke-width="3"/>' +
+      '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2.5"/>' +
+      '<path d="M' + cx + ' ' + (y + h) + ' V' + (y + h + 22) + '" stroke="' + R.koyu + '" stroke-width="3"/>' + Y.toprak(cx, y + h + 22);
+  }
+  function olcek(x, y, h) { return yazi(x, y, OLCEK, { b: 18, h: h || 'end', r: R.gri }); }
+  function fanDon(x, y, r) { return Y.fan(x, y, r, an('k8-don', 0, 'transform-origin:' + x + 'px ' + y + 'px')); }
+  function emisRozet(x, y, w, b, a) {
+    return g(a, '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="44" rx="10" fill="#fff" stroke="' + R.yesil + '" stroke-width="3"/>' +
+      fanDon(x + 25, y + 22, 15) + yazi(x + 48, y + 30, '✓ ' + EMIS, { b: b || 22, k: 1, r: R.yesil }));
+  }
+  /* Teknisyenin kişisel koruyucu donanımı (1. sahnenin Görüntü sütunu): simge + etiket */
+  var KKD = [['toz-maskesi', ['toz maskesi']], ['gozluk', ['koruyucu gözlük']], ['eldiven', ['eldiven']], ['tulum', ['tulum']], ['ayakkabi', ['iletken tabanlı', 'iş ayakkabısı']]];
+  function kkdListe(x, y, aralik, ikon, b, gecikme) {
+    var s = '';
+    KKD.forEach(function (p, j) {
+      var yy = y + j * aralik, orta = yy + ikon / 2;
+      s += g(gecikme === undefined ? '' : an('k8-belir', gecikme + j * 0.8), Y.kkd(p[0], x, yy, ikon) +
+        p[1].map(function (m, n) { return yazi(x + ikon + 8, Math.round(orta + 7 + (n - (p[1].length - 1) / 2) * (b + 2)), m, { b: b }); }).join(''));
+    });
+    return s;
+  }
+  function numara(x, y, n) {
+    return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="' + R.mavi + '"/>' +
+      '<text x="' + x + '" y="' + (y + 7) + '" font-size="20" font-weight="bold" text-anchor="middle" fill="#fff">' + n + '</text>';
+  }
+  function kivilcim(x, y, a) {   // sabit kıvılcım simgesi (yanıp sönmez)
+    return g(a, '<path d="M' + (x + 8) + ' ' + y + ' L' + (x - 8) + ' ' + (y + 24) + ' L' + (x + 3) + ' ' + (y + 24) + ' L' + (x - 9) + ' ' + (y + 48) +
+      ' L' + (x + 16) + ' ' + (y + 18) + ' L' + (x + 5) + ' ' + (y + 18) + ' L' + (x + 18) + ' ' + y + ' Z" fill="#F4D03F" stroke="' + R.kirmizi + '" stroke-width="2.5" stroke-linejoin="round"/>');
+  }
+
+  /* ---------- 11 sahne ---------- */
+  var CIZ = [
+    function () { // 1 kabin
+      var t = T[0], s = '', k;
+      s += '<rect x="16" y="70" width="372" height="320" rx="6" fill="' + R.zemin + '" stroke="#85929E" stroke-width="3"/>';
+      s += '<rect x="292" y="112" width="84" height="216" fill="#EAECEE" stroke="#85929E" stroke-width="2"/>';
+      for (k = 126; k < 328; k += 14) s += '<line x1="292" y1="' + k + '" x2="376" y2="' + k + '" stroke="#AAB7B8" stroke-width="1.5"/>';
+      s += fanDon(334, 220, 28);
+      [164, 220, 276].forEach(function (y, j) {
+        s += g(an('k8-kay', t[1] + j * 0.5, '--dx:8px'), '<line x1="226" y1="' + y + '" x2="280" y2="' + y + '" stroke="' + R.yesil + '" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#k8-a-m-yesil)"/>');
+      });
+      s += yazi(334, 356, 'emiş', { b: 20, k: 1, h: 'middle', r: R.yesil, z: R.zemin });
+      s += g(an('k8-belir', t[3]),
+        '<line x1="30" y1="96" x2="250" y2="96" stroke="#5D6D7E" stroke-width="6"/><path d="M150 96 V136" stroke="' + R.koyu + '" stroke-width="3"/>' +
+        '<rect x="115" y="136" width="70" height="150" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2.5"/>' +
+        '<path d="M40 96 V326" stroke="' + R.koyu + '" stroke-width="3"/>' + Y.toprak(40, 326) +
+        yazi(160, 124, 'topraklı askı', { b: 20, k: 1, z: R.zemin }) + yazi(150, 314, 'alüminyum parça', { b: 20, k: 1, h: 'middle', z: R.zemin }) +
+        yazi(70, 346, 'topraklama', { b: 20, k: 1, z: R.zemin }));
+      s += yazi(200, 380, 'toz boya kabini', { b: 20, k: 1, h: 'middle', r: R.gri, z: R.zemin });
+      s += emisRozet(70, 14, 250, 22, an('k8-belir', t[1]));
+      s += '<rect x="400" y="10" width="234" height="380" rx="10" fill="#fff" stroke="#C9D6E2" stroke-width="2"/>' + yazi(412, 40, 'Teknisyenin donanımı', { b: 20, k: 1 }) +
+        kkdListe(410, 56, 66, 44, 20, t[2]);
+      return svg(s);
+    },
+    function () { // 2 korona tabancası (kesit)
+      var t = T[1], s = '', KABLO = 'M150 100 V226 H470', gl = GERILIM.split(/,\s*/);
+      s += '<rect x="40" y="28" width="220" height="72" rx="10" fill="' + R.mor + '"/>' +
+        yazi(150, 58, 'Yüksek gerilim', { b: 22, k: 1, h: 'middle', r: '#fff', zs: 0 }) + yazi(150, 88, 'üreteci (−)', { b: 22, h: 'middle', r: '#fff', zs: 0 });
+      s += '<path d="M100 262 Q86 320 78 372" fill="none" stroke="#AAB7B8" stroke-width="10"/>' +
+        '<path d="M170 262 l-16 80 h36 l12 -80 z" fill="#5D6D7E"/>' +
+        '<rect x="60" y="190" width="352" height="72" rx="14" fill="#D5D8DC" stroke="#5D6D7E" stroke-width="3"/>' +
+        '<path d="M410 190 L470 212 L470 240 L410 262 Z" fill="#AEB6BF" stroke="#5D6D7E" stroke-width="3"/>' +
+        '<rect x="64" y="238" width="400" height="12" fill="#FAD7A0"/>';
+      s += '<path d="' + KABLO + '" fill="none" stroke="' + R.mor + '" stroke-width="5"/>' +
+        '<path' + an('k8-akis', t[1]) + ' d="' + KABLO + '" fill="none" stroke="#E8DAEF" stroke-width="2.5" stroke-dasharray="6 14"/>';
+      s += '<line x1="470" y1="226" x2="530" y2="226" stroke="' + R.koyu + '" stroke-width="5"/>' + iyon(506, 214, an('k8-belir', t[1] + 1), 36);
+      s += yazi(540, 234, 'elektrot', { b: 22, k: 1 });
+      s += yazi(100, 390, 'toz + basınçlı hava', { b: 20 });
+      s += yazi(420, 322, 'korona tabancası (kesit)', { b: 22, k: 1, h: 'middle' });
+      s += g(an('k8-belir', t[2]), '<path d="M260 64 H288" stroke="' + R.mor + '" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+        '<rect x="290" y="28" width="330" height="72" rx="10" fill="#F4ECF7" stroke="' + R.mor + '" stroke-width="2.5"/>' +
+        yazi(455, 58, gl[0] + ',', { b: 22, k: 1, h: 'middle', r: R.mor, z: '#F4ECF7' }) + yazi(455, 88, gl.slice(1).join(', '), { b: 22, k: 1, h: 'middle', r: R.mor, z: '#F4ECF7' }));
+      return svg(s);
+    },
+    function () { // 3 taneciklerin yüklenmesi
+      var t = T[2], s = '';
+      s += '<path d="M0 116 L136 162 L136 238 L0 284 Z" fill="#AEB6BF" stroke="#5D6D7E" stroke-width="3"/>';
+      s += '<ellipse cx="300" cy="200" rx="82" ry="112" fill="#F4ECF7" stroke="' + R.mor + '" stroke-width="2.5" stroke-dasharray="7 6"/>';
+      s += '<line x1="136" y1="200" x2="300" y2="200" stroke="' + R.koyu + '" stroke-width="5"/>';
+      [[262, 128], [326, 116], [358, 168], [246, 166], [352, 246], [266, 252], [318, 292], [298, 150], [330, 210]].forEach(function (p, j) {
+        s += iyon(p[0], p[1], an('k8-belir', j * 0.4), 26);
+      });
+      [[166, 172], [176, 232], [202, 146], [208, 262]].forEach(function (p, j) {
+        s += tanecik(p[0], p[1], 'bos', an('k8-kay-yavas', t[1] + j * 1.1, '--dx:12px'));
+      });
+      [[420, 150], [454, 218], [502, 166], [538, 246], [478, 286], [568, 126], [590, 200]].forEach(function (p, j) {
+        s += tanecik(p[0], p[1], 'yuklu', an('k8-kay-yavas', t[1] + 1.5 + j * 0.7, '--dx:16px'));
+      });
+      s += yazi(300, 72, 'iyonlaşan hava', { b: 22, k: 1, h: 'middle', r: R.mor });
+      s += yazi(222, 190, 'elektrot', { b: 20, k: 1, h: 'middle' });
+      s += yazi(120, 110, 'yüksüz tanecikler', { b: 20, k: 1, h: 'middle', r: R.tozK });
+      s += yazi(500, 340, 'eksi yüklü tanecikler', { b: 20, k: 1, h: 'middle', r: R.tozK });
+      s += yazi(10, 314, 'toz + basınçlı hava', { b: 20 });
+      s += yazi(630, 30, 'ağır çekim', { b: 20, i: 1, h: 'end', r: R.gri });
+      return svg(s + olcek(630, 392));
+    },
+    function () { // 4 elektrik alanı
+      var t = T[3], s = '';
+      var L = [[184, 200, 323, 200, 462, 200], [184, 194, 330, 128, 462, 124], [184, 206, 330, 272, 462, 276], [184, 190, 320, 64, 462, 100], [184, 210, 320, 336, 462, 300]];
+      s += parca(470, 92, 50, 216);
+      L.forEach(function (p, j) { s += alan(p, an('k8-belir', j * 0.5)); });
+      s += akanlar(L, [0.3, 0.58, 0.84], t[1], 'yuklu');
+      s += tabanca(180, 200, 0.8);
+      s += yazi(320, 40, 'elektrik alanı', { b: 26, k: 1, h: 'middle' });
+      s += yazi(100, 160, 'korona tabancası', { b: 22, k: 1, h: 'middle' });
+      s += yazi(530, 192, 'topraklı', { b: 22, k: 1 }) + yazi(530, 218, 'parça', { b: 22, k: 1 });
+      s += yazi(522, 356, 'topraklama', { b: 20, k: 1 });
+      s += yazi(296, 372, 'alan çizgileri', { b: 20, i: 1, h: 'middle', r: R.gri });
+      return svg(s + olcek(630, 392));
+    },
+    function () { // 5 sarma etkisi (üstten görünüm)
+      var t = T[4], s = '', cx = 430, cy = 205;
+      var ON = [[164, 205, 258, 205, 352, 205], [164, 199, 262, 152, 356, 176], [164, 211, 262, 258, 356, 234]];
+      var ARKA = [[[164, 193, 290, 60, 430, 112], [430, 112, 524, 116, 506, 176]], [[164, 217, 290, 350, 430, 298], [430, 298, 524, 294, 506, 234]]];
+      s += '<circle cx="' + cx + '" cy="' + cy + '" r="70" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2.5"/>';
+      s += '<path d="M430 280 A75 75 0 0 1 430 130" fill="none" stroke="' + R.toz + '" stroke-width="10"/>';
+      s += '<path' + an('k8-belir', t[1]) + ' d="M430 130 A74 74 0 0 1 430 280" fill="none" stroke="' + R.toz + '" stroke-width="8"/>';
+      ON.forEach(function (p) { s += alan(p); });
+      ARKA.forEach(function (c, j) { s += alan(yol(c[0]) + ' Q' + c[1].slice(2).join(' '), an('k8-belir', 0.6 + j * 0.4)); });
+      s += akanlar(ON, [0.45, 0.8], 0.5, 'yuklu');
+      s += akanlar([ARKA[0][0], ARKA[1][0]], [0.5, 0.85], t[0] + 1, 'yuklu') + akanlar([ARKA[0][1], ARKA[1][1]], [0.5], t[0] + 2, 'yuklu');
+      s += tabanca(160, cy, 0.75);
+      s += yazi(cx, 200, 'topraklı', { b: 20, k: 1, h: 'middle', z: R.metal }) + yazi(cx, 224, 'parça', { b: 20, k: 1, h: 'middle', z: R.metal });
+      s += yazi(516, 214, 'arka yüz', { b: 22, k: 1 });
+      s += yazi(92, 160, 'korona tabancası', { b: 20, k: 1, h: 'middle' });
+      s += g(an('k8-belir', t[2]), yazi(320, 46, SARMA, { b: 30, k: 1, h: 'middle', r: R.mavi }));
+      s += yazi(20, 392, 'üstten görünüm', { b: 20, i: 1, r: R.gri });
+      return svg(s + olcek(630, 392));
+    },
+    function () { // 6 yapışma; darbe
+      var t = T[5], s = '';
+      s += '<rect x="520" y="0" width="120" height="400" fill="' + R.metal + '"/><line x1="520" y1="0" x2="520" y2="400" stroke="' + R.metalK + '" stroke-width="3"/>';
+      s += yazi(586, 30, 'topraklı', { b: 20, k: 1, h: 'middle', z: R.metal }) + yazi(586, 54, 'metal', { b: 20, k: 1, h: 'middle', z: R.metal });
+      // üst: yaklaşma, zıt yüklü bölge, çekim
+      s += tanecik(504, 40, 'yuklu', '', 14) + arti(536, 48, '', 22) + tanecik(504, 214, 'yuklu', '', 14) + arti(536, 222, '', 22);
+      s += tanecik(390, 128, 'yuklu', an('k8-gel', 0.3, '--dx:-260px'), 26);
+      s += yazi(390, 188, 'eksi yüklü tanecik', { b: 20, k: 1, h: 'middle' });
+      s += g(an('k8-belir', Math.min(t[1] - 1, t[0] + 3.2)), '<rect x="522" y="92" width="28" height="74" rx="4" fill="#FADBD8"/>' + arti(536, 116) + arti(536, 140) + arti(536, 164) +
+        yazi(596, 124, 'zıt yüklü', { b: 20, k: 1, h: 'middle', r: R.kirmizi, z: R.metal }) + yazi(596, 148, 'bölge', { b: 20, k: 1, h: 'middle', r: R.kirmizi, z: R.metal }));
+      s += g(an('k8-belir', t[1]), okCiz(424, 116, 512, 116, 'kirmizi') + okCiz(514, 144, 426, 144, 'kirmizi') + yazi(468, 98, 'çekim', { b: 22, k: 1, h: 'middle', r: R.kirmizi }));
+      // alt: darbe, dökülen toz
+      s += '<line x1="20" y1="250" x2="508" y2="250" stroke="#C9D6E2" stroke-width="2" stroke-dasharray="8 6"/>';
+      s += tanecik(504, 280, 'yuklu', '', 14) + arti(536, 288, '', 22);
+      s += g(an('k8-belir', t[2]),
+        '<path d="M585 306 l7 14 l15 -6 l-6 15 l15 7 l-15 7 l6 15 l-15 -6 l-7 14 l-7 -14 l-15 6 l6 -15 l-15 -7 l15 -7 l-6 -15 l15 6 z" fill="#F5B041" stroke="#9A7D0A" stroke-width="2"/>' +
+        yazi(585, 384, 'darbe', { b: 22, k: 1, h: 'middle', z: R.metal }) +
+        okCiz(496, 318, 476, 340, 'koyu', { k: 2.5, kesik: '5 4' }) + okCiz(496, 350, 450, 372, 'koyu', { k: 2.5, kesik: '5 4' }) +
+        yazi(330, 336, 'toz dökülebilir', { b: 22, k: 1, h: 'middle' }));
+      s += tanecik(462, 352, 'yuklu', an('k8-gel', t[2] + 1.5, '--dx:42px;--dy:-32px'), 14) + tanecik(434, 384, 'yuklu', an('k8-gel', t[2] + 2.2, '--dx:70px;--dy:-34px'), 14);
+      return svg(s + olcek(20, 392, 'start'));
+    },
+    function () { // 7 birikimin yavaşlaması; boşalma; fırından sonra
+      var t = T[6], s = '', x, y, j = 0;
+      s += '<rect x="330" y="40" width="60" height="320" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2"/>';
+      s += '<rect x="282" y="40" width="48" height="320" fill="#F0B27A" stroke="' + R.tozK + '" stroke-width="1.5"/>';
+      for (y = 66; y < 360; y += 28) for (x = 294; x <= 318; x += 24) {
+        s += isaretYaz(x, y, '−', '#6E2C00', 22, j % 2 ? an('k8-belir', t[0] + 1 + (j % 9) * 0.5) : '');
+        j++;
+      }
+      s += yazi(306, 30, 'toz tabakası', { b: 20, k: 1, h: 'middle' }) + yazi(360, 384, 'parça', { b: 20, k: 1, h: 'middle' });
+      [80, 150].forEach(function (y0, k) {
+        s += g(an('k8-belir', 0.5 + k), '<path d="M150 ' + y0 + ' H236 Q268 ' + y0 + ' 268 ' + (y0 + 22) + ' Q268 ' + (y0 + 44) + ' 236 ' + (y0 + 44) + ' H176" fill="none" stroke="' + R.kirmizi + '" stroke-width="3" marker-end="url(#k8-a-m-kirmizi)"/>') +
+          tanecik(132, y0, 'yuklu', an('k8-kay', 0.5 + k * 1.3, '--dx:14px'));
+      });
+      s += yazi(150, 230, 'geri itilir', { b: 20, k: 1, h: 'middle', r: R.kirmizi });
+      s += g(an('k8-belir', t[2]),
+        tabanca(258, 300, 0.42) +
+        '<path d="M288 262 l9 9 l-7 6 l10 10 M300 292 l8 8 l-7 6 l9 9 M290 322 l9 8 l-7 6 l9 9" fill="none" stroke="' + R.mor + '" stroke-width="3" stroke-linejoin="round"/>' +
+        yazi(238, 264, 'boşalma', { b: 20, k: 1, h: 'end', r: R.mor }) + '<path d="M240 258 L284 270" stroke="' + R.mor + '" stroke-width="2"/>' +
+        yazi(152, 388, 'aynı noktada uzun tutulunca', { b: 20, h: 'middle' }));
+      s += g(an('k8-belir', t[3]), (function () {
+        var p = '<rect x="410" y="14" width="222" height="376" rx="10" fill="#fff" stroke="#C9D6E2" stroke-width="2"/>' + yazi(521, 46, 'Fırından sonra', { b: 22, k: 1, h: 'middle' }) +
+          '<rect x="428" y="66" width="186" height="206" rx="4" fill="#E59866"/>', xx, yy;
+        for (yy = 78; yy < 270; yy += 20) for (xx = 438 + ((yy / 20) % 2) * 10; xx < 610; xx += 20) p += '<circle cx="' + xx + '" cy="' + yy + '" r="8" fill="#EDBB99" stroke="#BA4A00" stroke-width="1.2" opacity=".8"/>';
+        [[478, 136], [566, 222]].forEach(function (c) {
+          p += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="13" fill="#FDEBD0" stroke="#6E2C00" stroke-width="2.5"/><circle cx="' + c[0] + '" cy="' + c[1] + '" r="5" fill="#6E2C00"/>';
+        });
+        return p + '<path d="M500 292 L480 152 M542 292 L562 238" stroke="' + R.koyu + '" stroke-width="2"/>' + yazi(521, 306, 'krater', { b: 20, k: 1, h: 'middle' }) +
+          yazi(521, 340, 'portakal kabuğu', { b: 20, k: 1, h: 'middle' }) + yazi(521, 364, 'görünümü', { b: 20, k: 1, h: 'middle' });
+      })());
+      return svg(s + olcek(20, 24, 'start'));
+    },
+    function () { // 8 topraklama: kesik ve yeniden kurulmuş
+      var t = T[7], s = '';
+      s += '<line x1="320" y1="10" x2="320" y2="390" stroke="#C9D6E2" stroke-width="2" stroke-dasharray="8 6"/>';
+      // sol: çengelde boya birikintisi
+      s += yazi(160, 32, 'Çengelde boya birikintisi', { b: 22, k: 1, h: 'middle', r: R.kirmizi });
+      s += '<line x1="20" y1="64" x2="300" y2="64" stroke="#5D6D7E" stroke-width="6"/><path d="M175 64 V150" stroke="' + R.koyu + '" stroke-width="3"/>' +
+        '<path d="M34 64 V292" stroke="' + R.koyu + '" stroke-width="3"/>' + Y.toprak(34, 292);
+      s += '<ellipse' + an('k8-buyu', t[1]) + ' cx="175" cy="98" rx="14" ry="22" fill="#B9770E" stroke="#7E5109" stroke-width="2"/>' + yazi(196, 102, 'birikinti', { b: 20, k: 1 });
+      s += '<rect x="140" y="150" width="70" height="150" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2.5"/>';
+      s += g(an('k8-belir', t[1] + 2), '<path d="M165 120 l20 20 M185 120 l-20 20" stroke="' + R.kirmizi + '" stroke-width="5" stroke-linecap="round"/>' +
+        yazi(156, 126, 'topraklama', { b: 20, k: 1, h: 'end', r: R.kirmizi }) + yazi(156, 148, 'kesik', { b: 20, k: 1, h: 'end', r: R.kirmizi }));
+      [[160, 184], [190, 206], [160, 232], [190, 256], [165, 282]].forEach(function (p, j) { s += isaretYaz(p[0], p[1], '−', R.mor, 26, an('k8-belir', t[2] + j * 0.7), R.metal); });
+      [[96, 196, -26, -16], [256, 190, 26, -14], [258, 262, 26, 16], [96, 270, -26, 16]].forEach(function (p, j) {
+        s += tanecik(p[0], p[1], 'yuklu', an('k8-kay', t[2] + j * 0.5, '--dx:' + Math.round(p[2] / 2) + 'px;--dy:' + Math.round(p[3] / 2) + 'px'), 12) +
+          okCiz(p[0] + (p[2] < 0 ? -1 : 1) * 16, p[1] + (p[3] < 0 ? -1 : 1) * 10, p[0] + p[2] + (p[2] < 0 ? -1 : 1) * 16, p[1] + p[3] + (p[3] < 0 ? -1 : 1) * 10, 'koyu', { k: 2.5, kesik: '5 4' });
+      });
+      s += kivilcim(220, 300, an('k8-belir', t[3])) + g(an('k8-belir', t[3]), yazi(244, 368, 'kıvılcım', { b: 20, k: 1, h: 'middle', r: R.kirmizi }));
+      s += yazi(60, 330, 'topraklama', { b: 20, k: 1 });
+      // sağ: çengel temizlendi, bağlantı yeniden kuruldu
+      s += g(an('k8-belir', t[4]),
+        yazi(482, 32, 'Çengel temizlendi', { b: 22, k: 1, h: 'middle', r: R.yesil }) +
+        '<line x1="340" y1="64" x2="620" y2="64" stroke="#5D6D7E" stroke-width="6"/><path d="M482 64 V150" stroke="' + R.koyu + '" stroke-width="3"/>' +
+        '<path d="M606 64 V292" stroke="' + R.koyu + '" stroke-width="3"/>' + Y.toprak(606, 292) +
+        '<path d="M494 108 l8 9 l16 -20" fill="none" stroke="' + R.yesil + '" stroke-width="5" stroke-linecap="round"/>' +
+        '<rect x="447" y="150" width="70" height="150" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2.5"/>' +
+        '<rect x="438" y="152" width="9" height="146" fill="' + R.toz + '"/>' +
+        tanecik(392, 196, 'yuklu', '', 12) + tanecik(400, 262, 'yuklu', '', 12) +
+        okCiz(408, 198, 430, 204, 'koyu', { k: 2.5, kesik: '5 4' }) + okCiz(416, 260, 430, 254, 'koyu', { k: 2.5, kesik: '5 4' }) +
+        yazi(482, 338, 'bağlantı yeniden', { b: 20, k: 1, h: 'middle', r: R.yesil }) + yazi(482, 362, 'kuruldu', { b: 20, k: 1, h: 'middle', r: R.yesil }));
+      return svg(s + olcek(630, 392));
+    },
+    function () { // 9 Faraday kafesi etkisi
+      var t = T[8], s = '';
+      var KENAR = [[124, 196, 200, 118, 284, 66], [124, 197, 210, 140, 284, 88], [124, 198, 222, 168, 284, 106],
+        [124, 204, 200, 282, 284, 334], [124, 203, 210, 260, 284, 312], [124, 202, 222, 232, 284, 294]];
+      var IC = [[124, 200, 250, 200, 326, 120], [124, 200, 250, 200, 326, 280]];
+      s += '<path d="M300 70 H480 V330 H300 V290 H440 V110 H300 Z" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="3"/>' +
+        '<path d="M390 330 V346" stroke="' + R.koyu + '" stroke-width="3"/>' + Y.toprak(390, 346);
+      KENAR.forEach(function (p, j) { s += alan(p, an('k8-belir', j * 0.3)); });
+      IC.forEach(function (p) { s += alan(p, an('k8-belir', t[1]), { k: 1.8 }); });
+      KENAR.forEach(function (p, j) {
+        var q = bez(p, [0.42, 0.62, 0.8][j % 3]);
+        s += tanecik(Math.round(q.x), Math.round(q.y), 'yuklu', an('k8-kay', 1 + j * 0.55, '--dx:' + Math.round(q.tx * 16) + 'px;--dy:' + Math.round(q.ty * 16) + 'px'), 11);
+      });
+      s += g(an('k8-belir', t[2]), '<path d="M286 60 H334 V70 H300 V114 H286 Z M286 340 H334 V330 H300 V286 H286 Z" fill="' + R.toz + '" stroke="' + R.tozK + '" stroke-width="1.5"/>' +
+        '<path d="M300 110 H348 L300 116 Z M300 290 H348 L300 284 Z" fill="#F5CBA7" stroke="' + R.toz + '" stroke-width="1"/>');
+      s += g(an('k8-belir', t[1] + 2), '<path d="M372 110 H440 V290 H372 V282 H432 V118 H372 Z" fill="url(#k8-a-tarama)" stroke="' + R.kirmizi + '" stroke-width="1.5"/>' +
+        '<circle cx="432" cy="118" r="24" fill="none" stroke="' + R.kirmizi + '" stroke-width="2.5" stroke-dasharray="5 4"/>' +
+        '<path d="M490 98 L456 112" stroke="' + R.kirmizi + '" stroke-width="2"/>' + yazi(494, 104, 'iç köşe', { b: 20, k: 1, r: R.kirmizi }) +
+        yazi(386, 196, EKSIK.split(' ')[0], { b: 20, k: 1, h: 'middle', r: R.kirmizi }) + yazi(386, 220, EKSIK.split(' ').slice(1).join(' '), { b: 20, k: 1, h: 'middle', r: R.kirmizi }));
+      s += tabanca(120, 200, 0.6);
+      s += yazi(390, 56, 'U profil', { b: 22, k: 1, h: 'middle' });
+      s += g(an('k8-belir', t[2]), yazi(176, 44, 'kenarda kalın toz', { b: 20, k: 1, h: 'middle', r: R.tozK }) + '<path d="M240 50 L284 62" stroke="' + R.tozK + '" stroke-width="2"/>');
+      s += g(an('k8-belir', t[3]), yazi(20, 392, 'Faraday kafesi etkisi', { b: 22, k: 1 }));
+      return svg(s + olcek(630, 392));
+    },
+    function () { // 10 çözümler: (a) düşük gerilim, (b) tabanca içe, (c) tribo tabanca
+      var t = T[9], s = '', ara = (T[9][1] - 0.5) / 3;
+      function profil(x0) {
+        return '<path d="M' + (x0 + 100) + ' 140 H' + (x0 + 190) + ' V300 H' + (x0 + 100) + ' V274 H' + (x0 + 168) + ' V166 H' + (x0 + 100) + ' Z" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2.5"/>';
+      }
+      function baslik(x0, a, b) { return yazi(x0 + 106, 36, a, { b: 20, k: 1, h: 'middle' }) + yazi(x0 + 106, 60, b, { b: 20, k: 1, h: 'middle' }); }
+      function kat(d, k) { return '<path d="' + d + '" fill="' + R.toz + '" stroke="' + R.tozK + '" stroke-width="' + (k || 1) + '"/>'; }
+      s += '<line x1="213" y1="16" x2="213" y2="384" stroke="#C9D6E2" stroke-width="2" stroke-dasharray="8 6"/><line x1="426" y1="16" x2="426" y2="384" stroke="#C9D6E2" stroke-width="2" stroke-dasharray="8 6"/>';
+      // (a)
+      var x0 = 0, ucA = [x0 + 60, 220];
+      s += g(an('k8-belir', 0.5), baslik(x0, '(a) gerilim', 'düşürülür') + profil(x0) +
+        kat('M' + (x0 + 94) + ' 136 h6 v34 h-6 z M' + (x0 + 94) + ' 270 h6 v34 h-6 z') +
+        kat('M' + (x0 + 100) + ' 166 h68 v3 h-68 z M' + (x0 + 100) + ' 271 h68 v3 h-68 z M' + (x0 + 165) + ' 169 h3 v102 h-3 z') +
+        alan([ucA[0] + 2, 216, x0 + 80, 170, x0 + 92, 148]) + alan([ucA[0] + 2, 224, x0 + 80, 270, x0 + 92, 292]) + alan([ucA[0] + 2, 220, x0 + 110, 220, x0 + 160, 220]) +
+        tabanca(ucA[0], ucA[1], 0.28));
+      // (b)
+      x0 = 213;
+      s += g(an('k8-belir', 0.5 + ara), baslik(x0, '(b) tabanca', 'içe yöneltilir') + profil(x0) +
+        kat('M' + (x0 + 95) + ' 137 h5 v32 h-5 z M' + (x0 + 95) + ' 271 h5 v32 h-5 z') +
+        kat('M' + (x0 + 100) + ' 166 h68 v4 h-68 z M' + (x0 + 100) + ' 270 h68 v4 h-68 z M' + (x0 + 164) + ' 170 h4 v100 h-4 z') +
+        alan([x0 + 96, 216, x0 + 130, 200, x0 + 158, 176]) + alan([x0 + 96, 224, x0 + 130, 240, x0 + 158, 264]) + alan([x0 + 96, 220, x0 + 125, 220, x0 + 158, 220]) +
+        tabanca(x0 + 94, 220, 0.28));
+      // (c)
+      x0 = 426;
+      s += g(an('k8-belir', t[1]), baslik(x0, '(c) tribo', 'tabanca') + profil(x0) +
+        kat('M' + (x0 + 96) + ' 138 h4 v30 h-4 z M' + (x0 + 96) + ' 272 h4 v30 h-4 z') +
+        kat('M' + (x0 + 100) + ' 166 h68 v3 h-68 z M' + (x0 + 100) + ' 271 h68 v3 h-68 z M' + (x0 + 165) + ' 169 h3 v102 h-3 z') +
+        alan([x0 + 88, 216, x0 + 130, 204, x0 + 158, 178], '', { k: 1.8 }) + alan([x0 + 88, 224, x0 + 130, 236, x0 + 158, 262], '', { k: 1.8 }) +
+        tanecik(x0 + 140, 196, 'dolu', an('k8-kay', t[2], '--dx:8px;--dy:-5px'), 8) + tanecik(x0 + 146, 248, 'dolu', an('k8-kay', t[2] + 0.8, '--dx:8px;--dy:5px'), 8) +
+        tanecik(x0 + 118, 214, 'dolu', an('k8-kay', t[2] + 1.6, '--dx:10px'), 8) +
+        tabanca(x0 + 86, 220, 0.4) +
+        '<rect x="' + (x0 + 14) + '" y="215" width="40" height="10" rx="5" fill="#fff" stroke="' + R.koyu + '" stroke-width="1.5"/>' +
+        '<path d="M' + (x0 + 18) + ' 220 l4 -3 l4 6 l4 -6 l4 6 l4 -6 l4 6 l4 -6 l4 3" fill="none" stroke="' + R.kirmizi + '" stroke-width="1.5"/>' +
+        '<path d="M' + (x0 + 34) + ' 226 L' + (x0 + 44) + ' 318" stroke="' + R.koyu + '" stroke-width="1.5"/>' + yazi(x0 + 50, 338, 'plastik tüp', { b: 18, k: 1, h: 'middle' }));
+      return svg(s + olcek(630, 392));
+    },
+    function () { // 11 özet ve kabin
+      var t = T[10], s = '';
+      var L = [[100, 180, 211, 180, 322, 180], [100, 176, 210, 116, 322, 112], [100, 184, 210, 244, 322, 248]];
+      s += '<ellipse cx="114" cy="180" rx="24" ry="38" fill="#F4ECF7" stroke="' + R.mor + '" stroke-width="2" stroke-dasharray="5 4"/>';
+      s += parca(330, 82, 36, 200);
+      L.forEach(function (p) { s += alan(p); });
+      s += akanlar(L, [0.45, 0.75], 0.5, 'yuklu', 12);
+      s += tanecik(318, 144, 'yuklu', '', 12) + tanecik(318, 216, 'yuklu', '', 12) + arti(345, 152, an('k8-belir', t[3]), 22) + arti(345, 224, an('k8-belir', t[3]), 22);
+      s += tabanca(96, 180, 0.48) + iyon(112, 170, '', 22) + iyon(124, 204, '', 22);
+      s += g(an('k8-belir', t[0]), numara(114, 124, 1)) + g(an('k8-belir', t[1]), numara(196, 92, 2)) + g(an('k8-belir', t[2]), numara(250, 284, 3)) + g(an('k8-belir', t[3]), numara(392, 152, 4));
+      [['iyonlaşan hava', 20, 344], ['eksi yüklü toz', 210, 344], ['alan çizgileri', 20, 378], ['zıt yük', 210, 378]].forEach(function (p, j) {
+        s += g(an('k8-belir', t[j]), numara(p[1] + 14, p[2] - 7, j + 1) + yazi(p[1] + 34, p[2], p[0], { b: 20, k: 1 }));
+      });
+      s += olcek(20, 24, 'start');
+      s += g(an('k8-belir', t[4]),
+        '<rect x="410" y="8" width="226" height="384" rx="8" fill="' + R.zemin + '" stroke="#85929E" stroke-width="3"/>' +
+        emisRozet(418, 18, 210, 20) + yazi(420, 90, 'Teknisyen', { b: 20, k: 1, z: R.zemin }) + kkdListe(420, 100, 58, 38, 19));
+      return svg(s);
+    }
+  ];
+
+  /* Ekrandaki yazılar (oynatıcının altında; ekran okuyucu ve döküm için de) */
+  function satir(m) { return '<span class="dj-satir-yazi">' + m + '</span>'; }
+  var YAZI = {
+    1: 'Eksi kutuplu yüksek gerilim: ' + Y.kac(GERILIM),
+    4: Y.kac(SARMA),
+    8: 'Faraday kafesi etkisi: ' + Y.kac(EKSIK),
+    9: satir('(a) Tabanca gerilimini düşürmek') + satir('(b) Tabancayı açıklığın içine yöneltmek') + satir('(c) Tribo tabanca kullanmak'),
+    10: OZET.map(function (c, j) { return satir((j + 1) + '. ' + Y.kac(c)); }).join('')
+  };
+
+  if (S.length !== CIZ.length) throw new Error('Canlandırma: sahne sayısı çizimlerle uyuşmuyor: ' + S.length);
+  K8.SAHNE = S;
+  K8.cizSahne = function (i) { return CIZ[i](); };
+  K8.kur.animasyon = function (kap) {
+    return DJ.oynatici(kap, { id: 'k8', sahneler: S, ciz: function (i) { return CIZ[i](); }, yazi: function (i) { return YAZI[i] || ''; } });
+  };
+})();
+
+/* k8_c_kabin.js */
+/* 8. Öğrenme Birimi, 2. öğe: Sanal Boya Kabini (K8.kur.kabin).
+   Sabit değerler, girdi sınırları, model parametreleri, çıktı sözcükleri ve mesajlar K8-09b 2. bölümden okunur.
+   Hesap DOM'suzdur ve tam sayılarla (kesir olarak) yapılır: K8.kabin(d, vOnda), K8.kabinDenetimi(). */
+(function () {
+  'use strict';
+  var K8 = window.K8 = window.K8 || {};
+  K8.kur = K8.kur || {};
+  var Y = K8.y;
+  var H2 = '2. Sanal';
+
+  /* ---------- kaynaktan okunan değerler ---------- */
+  function kesir(s) {   // "0,85" → {p: 85, q: 100}; "60" → {p: 60, q: 1}
+    var m = String(s).trim().match(/^(\d+)(?:,(\d+))?$/);
+    if (!m) throw new Error('Kabin: sayı okunamadı: ' + s);
+    return { p: parseInt(m[1] + (m[2] || ''), 10), q: Math.pow(10, (m[2] || '').length) };
+  }
+  function oku(tablo, satir, sutun, desen) {
+    var m = DJ.duz(Y.satir(tablo, satir, sutun)).match(desen);
+    if (!m) throw new Error('Kabin: değer okunamadı: ' + satir + ' / ' + desen);
+    return m;
+  }
+  var TS = DJ.tablo(H2, 'Sabit', 'Değer');
+  var KATI = kesir(oku(TS, 'Hacimce katı oranı', 1, /^%(\d+(?:,\d+)?)$/)[1]); KATI.q *= 100;           // 60/100
+  var KFK_HEDEF = kesir(oku(TS, 'Föyde önerilen kuru film kalınlığı', 1, /^(\d+(?:,\d+)?) µm$/)[1]);    // 60
+  var MES = oku(TS, 'Önerilen tabanca mesafesi', 1, /^(\d+)–(\d+) cm$/), D1 = +MES[1], D2 = +MES[2];  // 15, 25
+  var IFK_REF = kesir(oku(TS, 'Referans ıslak film kalınlığı', 1, /^(\d+(?:,\d+)?) µm/)[1]);            // 100
+  if (IFK_REF.p * KATI.p * KFK_HEDEF.q !== KFK_HEDEF.p * KATI.q * IFK_REF.q) console.error('Kabin: referans IFK, föydeki KFK ÷ katı oranına eşit değil');
+  var SABITLER = TS.duz.map(function (r, i) { return [r[0], TS.satirlar[i][1]]; });
+
+  var HM = Y.bolum(H2, 'Hesaplama').paragraflar;
+  var RA = Y.bul(HM, /\((\d+,\d+) ≤ r ≤ (\d+,\d+)\)/), R_ALT = kesir(RA[1]), R_UST = kesir(RA[2]);
+  var ETIKET = Y.bul(HM, /^Ekranın üst köşesinde şu etiket sürekli görünür: "(.+)"$/)[1];
+
+  var TG = DJ.tablo(H2, 'Girdiler', 'Girdi');
+  function girdi(bas) {
+    var r = [1, 2, 3, 4, 5].map(function (k) { return DJ.duz(Y.satir(TG, bas, k)); });
+    var olcek = Math.pow(10, Math.max.apply(null, r.slice(1).map(function (x) { return (x.split(',')[1] || '').length; })));
+    function t(x) { var k = kesir(x); return k.p * olcek / k.q; }
+    return { ad: DJ.duz(Y.satir(TG, bas, 0)), birim: r[0], min: t(r[1]), max: t(r[2]), adim: t(r[3]), bas: t(r[4]), olcek: olcek };
+  }
+  var GD = girdi('Tabanca mesafesi'), GV = girdi('Tabanca hızı');
+  if (GD.olcek !== 1) throw new Error('Kabin: mesafe tam sayı adımlı olmalı');
+  var VQ = GV.olcek;   // hız, onda birlerle tutulur
+  var UCLAR = Y.bul(Y.bolum(H2, 'Girdiler').paragraflar, /sol ucunda "([^"]+)", sağ ucunda "([^"]+)"/);
+
+  var TC = DJ.tablo(H2, 'Çıktılar', 'Çıktı');
+  var DURUM = Y.tirnaklar(Y.satir(TC, 'Kalınlık durumu', 2));          // İnce, Önerilen değere yakın, Kalın, Önce mesafeyi düzeltiniz.
+  if (DURUM.length !== 4) throw new Error('Kabin: kalınlık durumu sözcükleri 4 olmalı');
+  var DURUM_METNI = { ince: DURUM[0], yakin: DURUM[1], kalin: DURUM[2], mesafe: DURUM[3] };
+  var KFK_NOT = Y.tirnaklar(Y.satir(TC, 'Kuru film', 2))[0];            // Föyde önerilen: 60 µm
+  var AD_IFK = DJ.duz(Y.satir(TC, 'Islak film', 0)), AD_KFK = DJ.duz(Y.satir(TC, 'Kuru film', 0)),
+    AD_DURUM = DJ.duz(Y.satir(TC, 'Kalınlık durumu', 0)), AD_MESAJ = DJ.duz(Y.satir(TC, 'Geri bildirim', 0));
+
+  var TM = DJ.tablo(H2, 'Uyarı', 'Kod');
+  function msj(kod) { return DJ.hucre(TM, kod, 2); }
+
+  var AKIS = Y.bolum(H2, 'Ekran akışı').maddeler;
+  var TEKNIK = Y.bul(AKIS, /(Tabanca yüzeye dik tutulur[^.]*\.)/)[1];
+  var ERIS = Y.bolum(H2, 'Erişilebilirlik').maddeler;
+  var HAZIRLIK_ALT = Y.bul(ERIS, /görselin açıklaması: "([^"]+)"/)[1];
+  var TARAK = Y.bul(ERIS, /"(Islak film tarağı: ıslak film kalınlığı )\d+( µm\.)"/);
+  var OKU_D = Y.bul(ERIS, /"(Tabanca mesafesi )\d+( santimetre)"/), OKU_V = Y.bul(ERIS, /"(Tabanca hızı referansın )\d+,\d+( katı)"/);
+  var CALISIYOR = Y.tirnaklar(Y.bul(Y.bolum(H2, 'İş sağlığı').maddeler, /emişi göstergesi her ekranda "[^"]+"/)[0])[0];
+
+  /* ---------- hesap (DOM'suz, tam sayılarla) ---------- */
+  function yuvarla(x) { return Math.floor((2 * x.p + x.q) / (2 * x.q)); }   // en yakın tam sayı; yarım değerler yukarı
+  function buyuk(a, b) { return a.p * b.q > b.p * a.q; }
+  function kucuk(a, b) { return a.p * b.q < b.p * a.q; }
+  /* d: cm (tam sayı); vOnda: hız × 10 (tam sayı, ör. 1,2 → 12) */
+  function kabin(d, vOnda) {
+    var fp = 1, fq = 1;
+    if (d < D1) { fp = D1; fq = d; } else if (d > D2) { fp = D2; fq = d; }
+    var ifk = { p: IFK_REF.p * fp * VQ, q: IFK_REF.q * fq * vOnda };          // IFK = 100 µm × f ÷ v
+    var kfk = { p: ifk.p * KATI.p, q: ifk.q * KATI.q };                          // KFK = IFK × 0,60
+    var r = { p: kfk.p * KFK_HEDEF.q, q: kfk.q * KFK_HEDEF.p };                 // r = KFK ÷ 60 µm (ekranda gösterilmez)
+    var kod, durum;
+    if (d < D1) { kod = 'M1'; durum = 'mesafe'; }
+    else if (d > D2) { kod = 'M2'; durum = 'mesafe'; }
+    else if (buyuk(r, R_UST)) { kod = 'M3'; durum = 'kalin'; }
+    else if (kucuk(r, R_ALT)) { kod = 'M4'; durum = 'ince'; }
+    else { kod = 'M5'; durum = 'yakin'; }                                        // sınırlarda eşitlik "yakın" sayılır
+    return { d: d, v: vOnda / VQ, vOnda: vOnda, f: fp / fq, ifk: ifk.p / ifk.q, kfk: kfk.p / kfk.q, r: r.p / r.q,
+      ifkTam: yuvarla(ifk), kfkTam: yuvarla(kfk), kod: kod, durum: durum, durumMetni: DURUM_METNI[durum] };
+  }
+  /* K8-09b'deki elle doğrulanmış örnek satırları hesapla karşılaştır */
+  function kabinDenetimi() {
+    var t = DJ.tablo(H2, 'Örnek', 'd (cm)'), hatalar = [];
+    function bas(x) { return (x.split(',')[1] || '').length; }
+    t.duz.forEach(function (r, i) {
+      var v = kesir(r[1]), k = kabin(+r[0], v.p * VQ / v.q), no = (i + 1) + '. örnek: ';
+      if (DJ.sayi(k.f, bas(r[2])) !== r[2]) hatalar.push(no + 'f(d) ' + r[2] + ' / ' + DJ.sayi(k.f, bas(r[2])));
+      if (String(k.ifkTam) !== r[3]) hatalar.push(no + 'IFK ' + r[3] + ' / ' + k.ifkTam);
+      if (String(k.kfkTam) !== r[4]) hatalar.push(no + 'KFK ' + r[4] + ' / ' + k.kfkTam);
+      if (DJ.sayi(k.r, bas(r[5])) !== r[5]) hatalar.push(no + 'r ' + r[5] + ' / ' + DJ.sayi(k.r, bas(r[5])));
+      if (k.durumMetni !== r[6]) hatalar.push(no + 'durum ' + r[6] + ' / ' + k.durumMetni);
+      if (k.kod !== r[7]) hatalar.push(no + 'mesaj ' + r[7] + ' / ' + k.kod);
+    });
+    return { ornek: t.duz.length, hatalar: hatalar };
+  }
+  var DENETIM = kabinDenetimi();
+  if (DENETIM.hatalar.length) console.error('Sanal boya kabini örnek denetimi başarısız:', DENETIM.hatalar);
+  K8.kabin = kabin;
+  K8.kabinDenetimi = kabinDenetimi;
+  K8.KABIN = { D1: D1, D2: D2, VQ: VQ, mesafe: GD, hiz: GV };
+
+  /* ---------- çizimler ---------- */
+  var R = Y.R, yazi = Y.yazi;
+  var PX = 6, LX = 400, AY = 160;          // cm başına piksel, levha (yandan) x, tabanca ekseni y
+  function hvlp(x) {                        // HVLP tabanca (u8_tabancalar), ucu (x, AY), ölçek 1,4
+    return '<g transform="translate(' + x + ' ' + AY + ') scale(1.4)"><g fill="#5D6D7E">' +
+      '<path d="M-96 -5 h70 l12 -8 h14 v26 h-14 l-12 -8 h-70 z"/><path d="M-72 5 l-8 50 h18 l8 -50z"/>' +
+      '<path d="M-92 3 q-12 40 -6 60" fill="none" stroke="#7F8C8D" stroke-width="5"/></g></g>';
+  }
+  function renk(ifk) {                      // kalınlık arttıkça koyulaşan renk
+    var t = Math.max(0, Math.min(1, (ifk - 30) / 170)), a = [174, 214, 241], b = [21, 67, 96];
+    return 'rgb(' + a.map(function (x, k) { return Math.round(x + (b[k] - x) * t); }).join(',') + ')';
+  }
+  function desenAraligi(ifk) { return Math.max(3.5, Math.min(14, 16 - ifk / 12)); }
+  function sahneCiz(d, son) {
+    var x = LX - d * PX, s = '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif">';
+    s += '<defs><marker id="k8-s-ok" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto-start-reverse"><path d="M0,0 L12,6 L0,12 z" fill="' + R.koyu + '"/></marker>';
+    if (son) {
+      var ar = desenAraligi(son.ifk);
+      s += '<pattern id="k8-s-desen" width="' + ar + '" height="' + ar + '" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+        '<rect width="' + ar + '" height="' + ar + '" fill="#D6EAF8"/><rect width="' + Math.max(1.6, ar * 0.42) + '" height="' + ar + '" fill="' + renk(son.ifk) + '"/></pattern>';
+    }
+    s += '</defs><rect width="640" height="330" fill="' + R.zemin + '"/>';
+    // yandan görünüm: askı, levha, tabanca, mesafe
+    s += '<line x1="330" y1="24" x2="430" y2="24" stroke="#5D6D7E" stroke-width="6"/><path d="M' + (LX + 4) + ' 24 V54" stroke="' + R.koyu + '" stroke-width="3"/>' +
+      '<rect x="' + LX + '" y="56" width="8" height="200" fill="' + R.metal + '" stroke="' + R.metalK + '" stroke-width="2"/>';
+    if (son) {
+      var t = Math.max(2, Math.min(14, son.ifk / 22));
+      s += '<rect class="k8-boya" x="' + (LX - t) + '" y="56" width="' + t + '" height="200" fill="' + renk(son.ifk) + '"/>';
+      if (son.kod === 'M1' || son.kod === 'M3') s += '<g class="k8-boya" fill="' + renk(son.ifk) + '"><path d="M' + (LX - t) + ' 252 q-3 14 3 18 q4 -6 2 -18 z"/></g>';
+      var h = 8 + d * 3.2;
+      s += '<polygon class="k8-sis" points="' + x + ',' + (AY - 6) + ' ' + LX + ',' + (AY - h) + ' ' + LX + ',' + (AY + h) + ' ' + x + ',' + (AY + 6) + '" fill="#5DADE2"/>';
+    }
+    s += hvlp(x) + yazi(x - 80, 126, 'HVLP tabanca', { b: 20, k: 1, h: 'middle', z: R.zemin });
+    s += yazi(LX + 4, 284, 'levha', { b: 20, k: 1, h: 'middle', z: R.zemin });
+    // mesafe oku ve önerilen aralık
+    s += '<line x1="' + (x + 2) + '" y1="96" x2="' + (LX - 2) + '" y2="96" stroke="' + R.koyu + '" stroke-width="2.5" marker-start="url(#k8-s-ok)" marker-end="url(#k8-s-ok)"/>' +
+      '<line x1="' + x + '" y1="84" x2="' + x + '" y2="' + (AY - 12) + '" stroke="' + R.koyu + '" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      yazi((x + LX) / 2, 84, 'd = ' + d + ' cm', { b: 22, k: 1, h: 'middle', z: R.zemin });
+    s += '<line x1="' + (LX - 40 * PX) + '" y1="302" x2="' + LX + '" y2="302" stroke="#85929E" stroke-width="2"/>';
+    for (var k = 0; k <= 40; k += 5) s += '<line x1="' + (LX - k * PX) + '" y1="296" x2="' + (LX - k * PX) + '" y2="308" stroke="#85929E" stroke-width="2"/>';
+    s += '<rect x="' + (LX - D2 * PX) + '" y="297" width="' + ((D2 - D1) * PX) + '" height="10" fill="#27AE60" opacity=".8"/>' +
+      '<path d="M' + x + ' ' + (AY + 70) + ' V302" stroke="' + R.koyu + '" stroke-width="1.5" stroke-dasharray="4 4"/>' +
+      yazi(LX - (D1 + D2) / 2 * PX, 326, 'önerilen mesafe: ' + D1 + '–' + D2 + ' cm', { b: 19, k: 1, h: 'middle', r: R.yesil, z: R.zemin });
+    // önden görünüm
+    s += '<rect x="452" y="12" width="178" height="306" rx="10" fill="#fff" stroke="#C9D6E2" stroke-width="2"/>' +
+      yazi(541, 42, 'levha (önden)', { b: 20, k: 1, h: 'middle' }) +
+      '<rect x="481" y="62" width="120" height="200" fill="#D5DBDB" stroke="' + R.metalK + '" stroke-width="2"/><circle cx="541" cy="74" r="5" fill="#fff" stroke="' + R.metalK + '" stroke-width="2"/>';
+    if (son) {
+      s += '<g class="k8-boya"><rect x="483" y="84" width="116" height="176" fill="url(#k8-s-desen)"/>';
+      if (son.kod === 'M1' || son.kod === 'M3') {
+        [494, 512, 533, 556, 578, 592].forEach(function (dx, j) {
+          var u = 14 + (j % 3) * 7;
+          s += '<path d="M' + (dx - 5) + ' 258 q-1 ' + (u - 4) + ' 5 ' + u + ' q6 -4 5 -' + u + ' z" fill="' + renk(son.ifk) + '" stroke="#1B4F72" stroke-width="1"/>';
+        });
+      }
+      if (son.kod === 'M2') {
+        for (var py = 90; py < 258; py += 9) for (var pxx = 488 + (py % 2) * 4; pxx < 598; pxx += 9) {
+          var j = (pxx * 7 + py * 13) % 5;
+          s += '<circle cx="' + (pxx + j - 2) + '" cy="' + (py + ((j * 3) % 5) - 2) + '" r="' + (1.4 + (j % 3) * 0.6) + '" fill="#fff" opacity=".75"/>';
+        }
+      }
+      s += '</g>';
+    } else {
+      s += yazi(541, 168, 'boyasız', { b: 19, h: 'middle', r: R.gri, z: '#D5DBDB' });
+    }
+    return s + '</svg>';
+  }
+  function hazirlikCiz() {
+    var s = '<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, Arial, sans-serif">' +
+      '<defs><marker id="k8-h-ok" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="' + R.yesil + '"/></marker></defs>' +
+      '<rect width="640" height="300" fill="#fff"/><rect x="20" y="54" width="600" height="230" rx="6" fill="' + R.zemin + '" stroke="#85929E" stroke-width="3"/>' +
+      yazi(30, 40, 'boya kabini', { b: 22, k: 1 });
+    // emiş: filtre ve fan
+    s += '<rect x="440" y="84" width="150" height="180" fill="#EAECEE" stroke="#85929E" stroke-width="2"/>';
+    for (var k = 96; k < 264; k += 14) s += '<line x1="440" y1="' + k + '" x2="590" y2="' + k + '" stroke="#AAB7B8" stroke-width="1.5"/>';
+    s += Y.fan(515, 174, 30) + yazi(515, 250, 'emiş', { b: 20, k: 1, h: 'middle', r: R.yesil, z: '#EAECEE' });
+    [130, 174, 218].forEach(function (y) { s += '<line x1="330" y1="' + y + '" x2="430" y2="' + y + '" stroke="' + R.yesil + '" stroke-width="3" stroke-dasharray="10 6" marker-end="url(#k8-h-ok)"/>'; });
+    // askıda levha
+    s += '<line x1="60" y1="74" x2="260" y2="74" stroke="#5D6D7E" stroke-width="6"/><path d="M160 74 V100" stroke="' + R.koyu + '" stroke-width="3"/>' +
+      '<rect x="110" y="102" width="100" height="150" fill="#D5DBDB" stroke="' + R.metalK + '" stroke-width="2"/><circle cx="160" cy="112" r="5" fill="#fff" stroke="' + R.metalK + '" stroke-width="2"/>' +
+      yazi(160, 276, 'alüminyum levha', { b: 20, k: 1, h: 'middle', z: R.zemin });
+    // gösterge
+    s += '<rect x="250" y="12" width="370" height="40" rx="8" fill="#fff" stroke="' + R.yesil + '" stroke-width="2.5"/>' + Y.fan(274, 32, 13) +
+      yazi(296, 40, 'Kabin emişi: ✓ ' + CALISIYOR, { b: 22, k: 1, r: R.yesil });
+    return s + '</svg>';
+  }
+  function tarakCiz(ifk) {                  // ıslak film tarağı (şematik; diş değerleri yazılmaz)
+    var h = Math.max(4, Math.min(58, ifk / 4)), s = '<svg class="k8-tarak" viewBox="0 0 300 120" focusable="false" aria-hidden="true">' +
+      '<rect width="300" height="120" fill="#fff"/><rect x="10" y="92" width="280" height="20" fill="#BFC9CA" stroke="#5D6D7E" stroke-width="1.5"/>' +
+      '<rect x="10" y="' + (92 - h) + '" width="280" height="' + h + '" fill="' + renk(ifk) + '" opacity=".55"/>' +
+      '<rect x="40" y="8" width="220" height="18" rx="3" fill="#ABB2B9" stroke="#424949" stroke-width="1.5"/>';
+    for (var k = 0; k <= 8; k++) {
+      var aralik = (k === 0 || k === 8) ? 0 : k * 9, alt = 92 - aralik, x = 46 + k * 25, deger = aralik < h;
+      s += '<rect x="' + x + '" y="26" width="13" height="' + (alt - 26) + '" fill="' + (deger ? renk(ifk) : '#ABB2B9') + '" stroke="#424949" stroke-width="1.5"/>' +
+        '<rect x="' + x + '" y="26" width="13" height="' + Math.max(0, alt - 26 - (deger ? Math.min(h, alt - 26) : 0)) + '" fill="#ABB2B9"/>';
+    }
+    return s + '</svg>';
+  }
+
+  /* ---------- arayüz ---------- */
+  K8.kur.kabin = function (g) {
+    var bolu = ETIKET.indexOf(':');
+    g.appendChild(DJ.el('p', { class: 'k8-model-satir' }, DJ.el('span', { class: 'dj-model', text: ETIKET.slice(0, bolu) }), ETIKET.slice(bolu + 1).trim()));
+    g.appendChild(DJ.el('div', { class: 'k8-kkd-kutu' },
+      DJ.el('p', { class: 'k8-emis' }, DJ.el('span', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 40 40" focusable="false">' + Y.fan(20, 20, 17) + '</svg>' }),
+        'Kabin emişi: ', DJ.el('strong', { text: '✓ ' + CALISIYOR })),
+      DJ.el('p', { class: 'k8-kkd-baslik', text: 'Sanal boyacının kişisel koruyucu donanımı:' }),
+      Y.kkdSerit([['buhar-maskesi', 'organik buhar filtreli maske'], ['nitril-eldiven', 'nitril eldiven'], ['gozluk', 'koruyucu gözlük'], ['tulum', 'tulum']],
+        'Sanal boyacının kişisel koruyucu donanımı')));
+
+    /* 1. Hazırlık */
+    var bBasla = DJ.el('button', { class: 'dj-dugme', type: 'button', text: 'Başla' });
+    var hazirlik = DJ.el('section', { class: 'k8-ekran', 'aria-labelledby': 'k8-hz-b' },
+      DJ.el('h3', { id: 'k8-hz-b', tabindex: '-1', text: 'Hazırlık' }),
+      DJ.el('div', { class: 'k8-cizim', role: 'img', 'aria-label': HAZIRLIK_ALT, html: hazirlikCiz() }),
+      DJ.el('div', { class: 'dj-mesaj' }, DJ.el('p', { html: '<strong>⚠ Hatırlatma:</strong> ' + msj('Hatırlatma') })),
+      DJ.el('div', { class: 'dj-satir' }, bBasla));
+
+    /* 2. Püskürtme */
+    function kaydirici(id, G, yaz, uclar) {
+      var deger = DJ.el('span', { class: 'dj-deger', 'aria-hidden': 'true' });
+      var gir = DJ.el('input', { type: 'range', id: id, min: G.min, max: G.max, step: G.adim, value: G.bas });
+      var kutu = DJ.el('div', { class: 'dj-alan k8-kaydirici' }, DJ.el('label', { for: id, text: G.ad }), gir, deger,
+        DJ.el('div', { class: 'k8-uclar', 'aria-hidden': 'true' }, DJ.el('span', { text: uclar[0] }), DJ.el('span', { text: uclar[1] })));
+      function guncelle() { var y = yaz(+gir.value); deger.textContent = y[0]; gir.setAttribute('aria-valuetext', y[1]); }
+      guncelle();
+      return { kutu: kutu, gir: gir, guncelle: guncelle };
+    }
+    function vYaz(vOnda) { return DJ.sayi(vOnda / VQ, 1); }
+    var kD = kaydirici('k8-d', GD, function (d) { return [d + ' ' + GD.birim, OKU_D[1] + d + OKU_D[2]]; }, [GD.min + ' ' + GD.birim, GD.max + ' ' + GD.birim]);
+    var kV = kaydirici('k8-v', GV, function (v) { return [vYaz(v) + '×', OKU_V[1] + vYaz(v) + OKU_V[2]]; }, [UCLAR[1], UCLAR[2]]);
+    var cizim = DJ.el('div', { class: 'k8-cizim', role: 'img' });
+    var bPuskurt = DJ.el('button', { class: 'dj-dugme', type: 'button', text: 'Püskürt' });
+    var sonuc = DJ.el('div', { class: 'dj-sonuc', 'aria-live': 'polite', 'aria-atomic': 'true' });
+    var karsi = DJ.el('div');
+    var puskurtme = DJ.el('section', { class: 'k8-ekran', 'aria-labelledby': 'k8-pk-b', hidden: true },
+      DJ.el('h3', { id: 'k8-pk-b', tabindex: '-1', text: 'Püskürtme' }),
+      cizim,
+      DJ.el('div', { class: 'dj-form iki' }, kD.kutu, kV.kutu),
+      DJ.el('p', { class: 'dj-not', text: TEKNIK }),
+      DJ.el('div', { class: 'dj-satir' }, bPuskurt),
+      sonuc,
+      karsi,
+      DJ.el('details', { class: 'dj-ayrinti' }, DJ.el('summary', { text: 'Benzetimde kullanılan sabit değerler' }),
+        DJ.el('div', { class: 'dj-kaydir' }, DJ.el('table', { class: 'dj-tablo' },
+          DJ.el('thead', null, DJ.el('tr', null, DJ.el('th', { scope: 'col', text: TS.bas[0] }), DJ.el('th', { scope: 'col', text: TS.bas[1] }))),
+          DJ.el('tbody', null, SABITLER.map(function (r) { return DJ.el('tr', null, DJ.el('th', { scope: 'row', text: r[0] }), DJ.el('td', { html: r[1] })); }))))));
+    g.appendChild(hazirlik);
+    g.appendChild(puskurtme);
+
+    var denemeler = [], sayac = 0, son = null, levha = null;   // son: son deneme (sonuç paneli); levha: levhadaki boya
+    function ciz() {
+      var d = +kD.gir.value;
+      cizim.innerHTML = sahneCiz(d, levha);
+      cizim.setAttribute('aria-label', 'Kabinde askıda dikey duran alüminyum levha ve HVLP tabanca. ' + OKU_D[1] + d + OKU_D[2] + '. ' +
+        (levha ? 'Levhada tek kat boya var; ' + AD_IFK + ' ' + levha.ifkTam + ' µm.' : 'Levha henüz boyanmadı.'));
+    }
+    function sonucYaz() {
+      sonuc.innerHTML = '';
+      sonuc.appendChild(DJ.el('h3', { text: 'Sonuç' }));
+      if (!son) { sonuc.appendChild(DJ.el('p', { class: 'dj-aciklama', text: 'Mesafeyi ve hızı seçip "Püskürt" düğmesine basınız.' })); return; }
+      var r = son;
+      sonuc.appendChild(DJ.el('p', { class: 'dj-aciklama', text: 'Deneme ' + r.no + ': ' + GD.ad + ' ' + r.d + ' ' + GD.birim + ', ' + GV.ad.split(',')[0] + ' ' + vYaz(r.vOnda) + '×' }));
+      var tarakMetni = TARAK[1] + r.ifkTam + TARAK[2];
+      var ikon = { ince: '↓ ', yakin: '✓ ', kalin: '↑ ', mesafe: '⚠ ' };
+      sonuc.appendChild(DJ.el('div', { class: 'k8-olcumler' },
+        DJ.el('div', { class: 'k8-olcum' }, DJ.el('h4', { text: AD_IFK }), DJ.el('span', { class: 'k8-deger', text: r.ifkTam + ' µm' }),
+          DJ.el('span', { role: 'img', 'aria-label': tarakMetni, html: tarakCiz(r.ifk) }), DJ.el('span', { class: 'dj-aciklama', 'aria-hidden': 'true', text: tarakMetni })),
+        DJ.el('div', { class: 'k8-olcum' }, DJ.el('h4', { text: AD_KFK }), DJ.el('span', { class: 'k8-deger', text: r.kfkTam + ' µm' }),
+          DJ.el('p', { class: 'dj-aciklama', text: KFK_NOT })),
+        DJ.el('div', { class: 'k8-olcum' }, DJ.el('h4', { text: AD_DURUM }), DJ.el('span', { class: 'k8-durum ' + r.durum, text: ikon[r.durum] + r.durumMetni }))));
+      sonuc.appendChild(DJ.el('h4', { class: 'dj-gizli', text: AD_MESAJ }));
+      sonuc.appendChild(DJ.el('div', { class: 'dj-mesaj' + (r.kod === 'M5' ? ' basari' : '') },
+        DJ.el('p', { html: '<strong>' + (r.kod === 'M5' ? '✓' : '⚠') + '</strong> ' + msj(r.kod) })));
+    }
+    function karsiYaz() {
+      karsi.innerHTML = '';
+      if (!denemeler.length) return;
+      var son3 = denemeler.slice(-3);
+      function satir(ad, f) {
+        return DJ.el('tr', null, DJ.el('th', { scope: 'row', text: ad }), son3.map(function (x, j) {
+          return DJ.el('td', { class: j === son3.length - 1 ? 'son' : null, text: f(x) });
+        }));
+      }
+      karsi.appendChild(DJ.el('h3', { text: 'Son üç deneme' }));
+      karsi.appendChild(DJ.el('div', { class: 'dj-kaydir' }, DJ.el('table', { class: 'dj-tablo k8-karsilastir' },
+        DJ.el('thead', null, DJ.el('tr', null, DJ.el('td'), son3.map(function (x, j) { return DJ.el('th', { scope: 'col', class: j === son3.length - 1 ? 'son' : null, text: 'Deneme ' + x.no }); }))),
+        DJ.el('tbody', null,
+          satir('Mesafe (d)', function (x) { return x.d + ' ' + GD.birim; }),
+          satir('Hız (v)', function (x) { return vYaz(x.vOnda) + '×'; }),
+          satir('IFK', function (x) { return x.ifkTam + ' µm'; }),
+          satir('KFK', function (x) { return x.kfkTam + ' µm'; }),
+          satir(AD_DURUM, function (x) { return x.durumMetni; })))));
+    }
+    function degisti() { kD.guncelle(); kV.guncelle(); levha = null; ciz(); }
+    kD.gir.addEventListener('input', degisti);
+    kV.gir.addEventListener('input', degisti);
+    bPuskurt.addEventListener('click', function () {
+      var r = kabin(+kD.gir.value, +kV.gir.value);
+      r.no = ++sayac;
+      denemeler.push(r);
+      son = r; levha = r;
+      ciz(); sonucYaz(); karsiYaz();
+    });
+    bBasla.addEventListener('click', function () {
+      hazirlik.hidden = true; puskurtme.hidden = false;
+      ciz(); sonucYaz();
+      puskurtme.querySelector('h3').focus();
+    });
+  };
+})();
+
+/* k8_d_sira.js */
+/* 8. Öğrenme Birimi, 3. öğe: Serigrafi kalıbı hazırlama ve pozlama adımlarını sıralama (K8.kur.serigrafi).
+   Kart başlıkları ve metinleri, başlangıç sırası, kurallar ve geri bildirimler K8-09b 3. bölümden okunur.
+   Kural koşulları kaynaktaki "Koşul" metninden çözümlenir; tanınmayan bir koşul biçimi hata verir. */
+(function () {
+  'use strict';
+  var K8 = window.K8 = window.K8 || {};
+  K8.kur = K8.kur || {};
+  var Y = K8.y;
+  var H2 = '3. Serigrafi';
+
+  /* ---------- kartlar ---------- */
+  var TK = DJ.tablo(H2, 'Kartlar', 'Kart başlığı');
+  var KART = TK.duz.map(function (r, i) {
+    return { id: 'k8-kart' + r[2], ad: r[0], metin: TK.satirlar[i][1], no: +r[2] };
+  });
+  var ID = {};
+  KART.forEach(function (k) { ID[k.ad] = k.id; });
+  function I(ad) {
+    if (!ID[ad]) throw new Error('Sıralama: kart bulunamadı: ' + ad);
+    return ID[ad];
+  }
+  var DOGRU = KART.slice().sort(function (a, b) { return a.no - b.no; }).map(function (k) { return k.id; });
+  DOGRU.forEach(function (id, k) { if (KART.filter(function (x) { return x.id === id; })[0].no !== k + 1) throw new Error('Sıralama: doğru sıra numaraları 1…' + DOGRU.length + ' olmalı'); });
+
+  /* Başlangıç sırası: "Kartlar ekrana şu karışık sırayla gelir: A, B, …." */
+  var bas = Y.bul(Y.bolum(H2, 'Kartlar').paragraflar, /sırayla gelir:\s*([^.]+)\./)[1].split(/,\s*/).map(I);
+  if (bas.length !== DOGRU.length) throw new Error('Sıralama: başlangıç sırası eksik');
+  bas.forEach(function (id, k) { if (id === DOGRU[k]) console.error('Sıralama: başlangıçta doğru yerde kart var: ' + id); });
+
+  /* ---------- kurallar: kaynaktaki Koşul metni çözümlenir ---------- */
+  var TR = DJ.tablo(H2, 'Tipik', 'Kural');
+  function once(s, a, b) { return s.indexOf(a) < s.indexOf(b); }
+  var BICIM = [
+    { desen: /^"([^"]+)" ilk sırada değil\.$/, kur: function (m) {
+      var a = I(m[1]); return function (s) { return s[0] !== a; }; } },
+    /* "A" ile "B" yer değiştirmiş: A, B'nin doğru yerinde ve B, A'nın doğru yerinde */
+    { desen: /^"([^"]+)" ile "([^"]+)" yer değiştirmiş\.$/, kur: function (m) {
+      var a = I(m[1]), b = I(m[2]), ka = DOGRU.indexOf(a), kb = DOGRU.indexOf(b);
+      return function (s) { return s[kb] === a && s[ka] === b; }; } },
+    { desen: /^"([^"]+)", "([^"]+)"['’]?(?:dan|den|tan|ten) sonra\.$/, kur: function (m) {
+      var a = I(m[1]), b = I(m[2]); return function (s) { return once(s, b, a); }; } },
+    { desen: /^"([^"]+)", "([^"]+)"['’]?(?:dan|den|tan|ten) önce\.$/, kur: function (m) {
+      var a = I(m[1]), b = I(m[2]); return function (s) { return once(s, a, b); }; } }
+  ];
+  var KURAL = [];
+  TR.duz.forEach(function (r, i) {
+    if (!/^K\d+$/.test(r[0])) return;
+    var kosul = null;
+    BICIM.forEach(function (b) { var m = r[1].match(b.desen); if (m && !kosul) kosul = b.kur(m); });
+    if (!kosul) throw new Error('Sıralama: koşul çözümlenemedi: ' + r[0] + ' ' + r[1]);
+    KURAL.push({ kod: r[0], kosul: kosul, mesaj: TR.satirlar[i][2] });
+  });
+  var GENEL = DJ.hucre(TR, 'Genel', 2), BASARI = DJ.hucre(TR, 'Doğru', 2);
+
+  /* Denetim için dışa açık (DOM'suz) */
+  K8.sira = {
+    dogru: DOGRU.slice(), baslangic: bas.slice(), id: I,
+    ad: function (id) { return KART.filter(function (k) { return k.id === id; })[0].ad; },
+    eslesen: function (s) { return KURAL.filter(function (r) { return r.kosul(s); }).map(function (r) { return r.kod; }); }
+  };
+
+  /* ---------- kart görselleri (u8_kalip karelerine göre; kişi çizilmez) ---------- */
+  var MESH = function (x, y, w, h, renk) {
+    var s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + (renk || '#F8F9F9') + '"/>', k;
+    for (k = x + 6; k < x + w; k += 6) s += '<line x1="' + k + '" y1="' + y + '" x2="' + k + '" y2="' + (y + h) + '" stroke="#AAB7B8" stroke-width=".8"/>';
+    for (k = y + 6; k < y + h; k += 6) s += '<line x1="' + x + '" y1="' + k + '" x2="' + (x + w) + '" y2="' + k + '" stroke="#AAB7B8" stroke-width=".8"/>';
+    return s;
+  };
+  function cerceve(x, y, w, h) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="#5D6D7E" stroke-width="6"/>'; }
+  function lamba(x, y) {   // sarı ışık
+    return '<circle cx="' + x + '" cy="' + y + '" r="9" fill="#F4D03F"/><path d="M' + (x - 6) + ' ' + (y + 9) + ' h12 v5 h-12 z" fill="#B7950B"/>' +
+      '<path d="M' + (x - 16) + ' ' + (y + 2) + ' h-6 M' + (x + 16) + ' ' + (y + 2) + ' h6 M' + (x - 12) + ' ' + (y - 11) + ' l-5 -5 M' + (x + 12) + ' ' + (y - 11) + ' l5 -5" stroke="#F4D03F" stroke-width="2.5"/>';
+  }
+  function desen(x, y) {   // açılmış gözler (desen bölgesi)
+    return MESH(x, y, 10, 34) + MESH(x + 16, y, 24, 9) + MESH(x + 16, y + 13, 18, 9) + MESH(x + 16, y + 25, 24, 9);
+  }
+  var GORSEL = {
+    1: ['gerili elek ve elek yağ alıcısı', MESH(14, 14, 62, 52) + cerceve(14, 14, 62, 52) +
+      '<path d="M88 26 h16 v-8 h8 v8 h4 v34 h-28 z" fill="#5DADE2" stroke="#1F3B57" stroke-width="1.5"/>' +
+      '<path d="M86 30 l-14 10 M86 34 l-12 16 M86 38 l-8 20" stroke="#85C1E9" stroke-width="2.5" stroke-dasharray="3 3"/>'],
+    2: ['sarı ışıklı karanlık odada oluk ile eleğe emülsiyon sürülmesi', '<rect width="120" height="80" fill="#34495E"/>' + lamba(104, 16) +
+      MESH(18, 12, 60, 60) + '<rect x="21" y="34" width="54" height="35" fill="#1F78B4" opacity=".85"/>' + cerceve(18, 12, 60, 60) +
+      '<path d="M12 30 h72 l-7 9 h-58 z" fill="#AAB7B8" stroke="#1F3B57" stroke-width="1.5"/><path d="M48 26 v-14 M43 17 l5 -6 l5 6" fill="none" stroke="#F4D03F" stroke-width="2.5"/>'],
+    3: ['sarı ışıklı karanlık odada yatay duran elek', '<rect width="120" height="80" fill="#34495E"/>' + lamba(104, 16) +
+      '<rect x="12" y="44" width="80" height="10" fill="#1F78B4" stroke="#5D6D7E" stroke-width="3"/>' +
+      '<path d="M18 54 v18 M86 54 v18" stroke="#AAB7B8" stroke-width="3"/><path d="M10 74 h88" stroke="#AAB7B8" stroke-width="2"/>'],
+    4: ['kapağı kapalı pozlama ünitesi; camın altında film ve elek, UV ışık', '<rect x="8" y="10" width="104" height="62" rx="5" fill="#D5D8DC" stroke="#1F3B57" stroke-width="2"/>' +
+      '<rect x="4" y="6" width="112" height="12" rx="3" fill="#566573" stroke="#1F3B57" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#AAB7B8"/>' +
+      '<rect x="16" y="22" width="88" height="8" fill="#1F78B4"/><g fill="#111"><rect x="34" y="30" width="14" height="5"/><rect x="56" y="30" width="8" height="5"/><rect x="72" y="30" width="16" height="5"/></g>' +
+      '<rect x="16" y="35" width="88" height="3" fill="#EBF5FB" stroke="#85929E" stroke-width=".8"/>' +
+      '<g stroke="#8E44AD" stroke-width="2.5"><path d="M30 64 v-22 M50 64 v-22 M70 64 v-22 M90 64 v-22"/></g><rect x="16" y="62" width="88" height="6" fill="#5B2C6F"/>'],
+    5: ['eleğin suyla yıkanması; desen bölgesindeki gözler açılır', '<rect x="16" y="12" width="64" height="60" fill="#1F78B4"/>' + desen(28, 24) + cerceve(16, 12, 64, 60) +
+      '<path d="M92 14 h20 v10 h-20 z" fill="#5D6D7E"/><g stroke="#5DADE2" stroke-width="2.5"><path d="M92 20 l-16 10 M92 22 l-14 18 M92 24 l-10 24"/></g>'],
+    6: ['kenarları bantlanmış, ışığa tutularak incelenen kalıp', '<circle cx="98" cy="22" r="14" fill="#FEF9E7" stroke="#F4D03F" stroke-width="3"/>' +
+      '<rect x="14" y="12" width="64" height="60" fill="#1F78B4"/>' + desen(26, 24) +
+      '<rect x="14" y="12" width="64" height="9" fill="#F5CBA7"/><rect x="14" y="63" width="64" height="9" fill="#F5CBA7"/>' + cerceve(14, 12, 64, 60) +
+      '<path d="M88 56 l7 7 l14 -16" fill="none" stroke="#1E7B3A" stroke-width="4"/>']
+  };
+
+  function kartMetni(k) {
+    var g = GORSEL[k.no];
+    return '<span class="k8-kart"><span class="k8-kart-gorsel" role="img" aria-label="Görsel: ' + g[0] + '">' +
+      '<svg viewBox="0 0 120 80" focusable="false" aria-hidden="true">' + g[1] + '</svg></span><span>' + k.metin + '</span></span>';
+  }
+
+  K8.kur.serigrafi = function (g) {
+    g.appendChild(DJ.el('div', { class: 'k8-kkd-kutu' },
+      DJ.el('p', { class: 'k8-kkd-baslik', text: 'Kalıp hazırlarken kullanılan koruyucu donanım:' }),
+      Y.kkdSerit([['nitril-eldiven', 'nitril eldiven'], ['gozluk', 'gözlük'], ['onluk', 'önlük']], 'Kalıp hazırlamada kişisel koruyucu donanım')));
+    DJ.siralama(g, {
+      id: 'k8-sira',
+      yonerge: 'Serigrafi kalıbının hazırlanma ve pozlama adımlarını doğru sıraya koyunuz. Kartları tutamaktan (⠿) sürükleyerek, ↑ ve ↓ düğmeleriyle ya da sıra seçim listesiyle taşıyabilirsiniz. Bitirince "Kontrol et" düğmesine basınız.',
+      kartlar: KART.map(function (k) { return { id: k.id, ad: k.ad, metin: kartMetni(k) }; }),
+      dogru: DOGRU,
+      baslangic: bas,
+      kurallar: KURAL.map(function (r) { return { kosul: r.kosul, mesaj: r.mesaj }; }),
+      enFazla: 2,
+      genel: GENEL,
+      basari: BASARI,
+      ipucuDeneme: 3,
+      kutu: 'sıra',
+      yanlisEtiket: '✗ Yeri yanlış'
+    });
+  };
+})();
+
+/* k8.js */
+/* 8. Öğrenme Birimi: Boya İşlemleri. Ana dosya: sayfa iskeleti ve öğe listesi.
+   Öğelerin içeriği parça dosyalarındadır (derleyici k8_*.js dosyalarını bu dosyadan önce ekler):
+     k8_a_ortak.js → K8.y            (ortak yardımcılar, koruyucu donanım simgeleri)
+     k8_b_anim.js  → K8.kur.animasyon (1. öğe: altyazılı canlandırma, 11 adım)
+     k8_c_kabin.js → K8.kur.kabin     (2. öğe: sanal boya kabini; K8.kabin, K8.kabinDenetimi)
+     k8_d_sira.js  → K8.kur.serigrafi (3. öğe: serigrafi kalıbı adımlarını sıralama)
+   Metinler K8-09a ve K8-09b belgelerinden (DJ_VERI) okunur. */
+(function () {
+  'use strict';
+  var V = DJ.veri;
+  var K8 = window.K8 = window.K8 || {};
+  K8.kur = K8.kur || {};
+  function hazirlaniyor(g) {
+    g.appendChild(DJ.el('div', { class: 'dj-mesaj' }, DJ.el('p', { text: 'Bu içerik henüz derlenmedi.' })));
+  }
+  /* Öğe özetleri: K8-09b giriş tablosundaki "Kitaptaki ifade" sütunu (ders kitabının dijital kutusundaki ifade) */
+  var TO = DJ.tablo('', null, 'No');
+  function ozet(no, ek) {
+    return K8.y.buyukHarf(DJ.duz(DJ.hucre(TO, String(no), 1))) + (ek || '') + '.';
+  }
+  var SAHNE = DJ.sahneler('1. Canlandırma');
+  var sn = SAHNE.reduce(function (a, s) { return a + s.sure; }, 0), dk = Math.floor(sn / 60), kalan = sn % 60;
+  var sure = (dk ? dk + ' dakika' : '') + (dk && kalan ? ' ' : '') + (kalan ? kalan + ' saniye' : '');
+
+  DJ.sayfa({
+    giris: 'Ders kitabındaki "Öğrendiklerinizi Dijital Ortamda Pekiştiriniz" kutusunda sözü edilen dört içerik aşağıdadır. İçerikleri istediğiniz sırayla açabilirsiniz.',
+    ogeler: [
+      { id: 'animasyon', tur: 'Animasyon · ' + SAHNE.length + ' adım', baslik: 'Elektrostatik Toz Boyamada Yüklü Taneciklerin Hareketi',
+        ozet: ozet(1, ' (altyazılı, yaklaşık ' + sure + ')'),
+        aciklama: 'Her adımın sonunda animasyon durur. "Sonraki adım" düğmesiyle ilerleyebilir ya da kesintisiz oynatmayı seçebilirsiniz. İlgili bölüm: 8.1.5. Elektrostatik Toz Boya.',
+        kur: K8.kur.animasyon || hazirlaniyor },
+      { id: 'boya-kabini', tur: 'Simülasyon', baslik: 'Sanal Boya Kabini',
+        ozet: ozet(2),
+        aciklama: 'Hazırlık ekranından sonra tabanca mesafesini ve hızını seçip "Püskürt" düğmesine basınız. Son üç denemeniz yan yana listelenir. İlgili bölümler: 8.1.6. Yaş Boya Ekipmanları ve Teknikleri; 8.1.7. Astar ve Son Kat Uygulaması, Kalite Kontrolü.',
+        kur: K8.kur.kabin || hazirlaniyor },
+      { id: 'serigrafi', tur: 'Etkileşimli sıralama', baslik: 'Serigrafi Kalıbı Hazırlama ve Pozlama Adımları',
+        ozet: ozet(3),
+        aciklama: 'İlgili bölüm: 8.3.3. Baskı Kalıbının Hazırlanması ve Pozlama.',
+        kur: K8.kur.serigrafi || hazirlaniyor },
+      { id: 'test', tur: 'Test · ' + V.test.sorular.length + ' soru', baslik: 'Öz Değerlendirme Testi',
+        ozet: ozet(4),
+        aciklama: 'Sorular, ders kitabının 8.1, 8.2 ve 8.3 bölümlerine dayanır.',
+        kur: function (g) { DJ.test(g); } }
+    ]
+  });
+})();
+
+</script>
+</body>
+</html>
